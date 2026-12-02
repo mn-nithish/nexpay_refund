@@ -5011,6 +5011,10 @@
 
     // Initial Refund Tracking state
     renderRefundTracking();
+
+    if (window.location.pathname.startsWith("/refund") || window.location.hash === "#app") {
+      showScreen("app");
+    }
   </script>
 </body>
 
