@@ -1,0 +1,5021 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEX PAY — Smart Refund &amp; Grievance Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230b223e'><rect width='24' height='24' rx='6'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='800' font-size='14'>N</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0b223e;
+      --navy-800: #163761;
+      --navy-soft: #eef3fa;
+      --teal: #0d9488;
+      --teal-hover: #0f766e;
+      --teal-soft: #e6f7f5;
+      --teal-border: #99e2db;
+      --ink: #0f233c;
+      --text-2: #42556e;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --line-soft: #eef2f7;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --surface: #f8fafd;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --info-border: #bfdbfe;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
+      --grey: #94a3b8;
+      --grey-soft: #f1f5f9;
+      --grey-border: #cbd5e1;
+      --shadow-sm: 0 1px 2px rgba(11, 34, 62, 0.05);
+      --shadow-card: 0 1px 2px rgba(11, 34, 62, 0.04), 0 8px 24px rgba(11, 34, 62, 0.05);
+      --shadow-hover: 0 4px 12px rgba(11, 34, 62, 0.06), 0 14px 32px rgba(11, 34, 62, 0.07);
+      --shadow-lg: 0 16px 36px rgba(11, 34, 62, 0.11);
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Manrope', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --navy: #edf4fb;
+      --navy-800: #d5e4f5;
+      --navy-soft: #1a2b42;
+      --teal: #14b8a6;
+      --teal-hover: #2dd4bf;
+      --teal-soft: #113537;
+      --teal-border: #1d5755;
+      --ink: #edf4fb;
+      --text-2: #b9c9dc;
+      --muted: #8fa4be;
+      --line: #263950;
+      --line-soft: #1e2e43;
+      --bg: #0b1421;
+      --card: #121f30;
+      --surface: #17273b;
+      --danger: #f87171;
+      --danger-soft: #35181d;
+      --danger-border: #632831;
+      --green: #34d399;
+      --green-soft: #113329;
+      --green-border: #1d5744;
+      --amber: #fbbf24;
+      --amber-soft: #332712;
+      --amber-border: #59431d;
+      --info: #60a5fa;
+      --info-soft: #142742;
+      --info-border: #23426e;
+      --blue: #3b82f6;
+      --blue-soft: #152a4a;
+      --blue-border: #254b82;
+      --grey: #64748b;
+      --grey-soft: #1c2b3d;
+      --grey-border: #2e425b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28), 0 12px 30px rgba(0, 0, 0, 0.2);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    body {
+      line-height: 1.5;
+    }
+
+    .app-screen {
+      padding-bottom: 48px;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Icons */
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .icon-sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .icon-lg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 rgba(11, 34, 62, 0.03);
+    }
+
+    body.dark .header {
+      background: rgba(18, 31, 48, 0.88);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      min-width: 0;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #0b223e 0%, #163b68 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 6px 14px rgba(11, 34, 62, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo::after {
+      content: "";
+      position: absolute;
+      inset: auto -7px -7px auto;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--teal);
+      opacity: 0.95;
+    }
+
+    body.dark .logo {
+      background: linear-gradient(145deg, #14b8a6 0%, #0d9488 100%);
+      color: #06211f;
+      box-shadow: 0 6px 14px rgba(20, 184, 166, 0.25);
+    }
+
+    body.dark .logo::after {
+      background: #ffffff;
+      opacity: 0.25;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.45px;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .brand small {
+      display: block;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 99px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    .header-pill svg {
+      color: var(--teal);
+    }
+
+    .iconbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 99px;
+      padding: 6px 13px 6px 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .iconbtn-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--navy);
+      transition: var(--transition);
+    }
+
+    .iconbtn:hover {
+      border-color: var(--teal);
+      background: var(--card);
+      transform: translateY(-1px);
+    }
+
+    .iconbtn:hover .iconbtn-badge {
+      color: var(--teal);
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+    }
+
+    /* ==========================================================================
+       SCREEN 1: WELCOME LANDING PAGE (Pastel Pink Fintech Theme)
+       ========================================================================== */
+    .screen-enter {
+      animation: screenFadeIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes screenFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .welcome-screen {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff6f9 0%, #fde8f1 48%, #f8eefb 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark .welcome-screen {
+      background: linear-gradient(135deg, #171221 0%, #1e162b 50%, #121b2b 100%);
+    }
+
+    .welcome-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .welcome-orb.one {
+      width: 420px;
+      height: 420px;
+      background: #fbcfe8;
+      top: -110px;
+      right: -80px;
+    }
+
+    .welcome-orb.two {
+      width: 340px;
+      height: 340px;
+      background: #fce7f3;
+      bottom: -100px;
+      left: -70px;
+    }
+
+    body.dark .welcome-orb.one {
+      background: rgba(219, 39, 119, 0.22);
+    }
+
+    body.dark .welcome-orb.two {
+      background: rgba(15, 155, 145, 0.16);
+    }
+
+    .welcome-nav {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .welcome-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(244, 114, 182, 0.28);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 600;
+      color: #831843;
+    }
+
+    body.dark .welcome-pill {
+      background: rgba(30, 22, 43, 0.78);
+      border-color: rgba(244, 114, 182, 0.3);
+      color: #f9a8d4;
+    }
+
+    .welcome-hero {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .welcome-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #fbcfe8;
+      color: #9d174d;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(157, 23, 77, 0.06);
+    }
+
+    body.dark .welcome-eyebrow {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(244, 114, 182, 0.3);
+      color: #f9a8d4;
+    }
+
+    .welcome-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ec4899;
+    }
+
+    .welcome-title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.3px;
+      color: var(--navy);
+      margin: 0 0 18px;
+    }
+
+    .welcome-desc {
+      font-size: clamp(15.5px, 1.4vw, 17.5px);
+      line-height: 1.65;
+      color: var(--text-2);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+
+    .welcome-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      border: 0;
+      background: #0f2744;
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(15, 39, 68, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .welcome-cta:hover {
+      background: #173861;
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(15, 39, 68, 0.26);
+    }
+
+    .welcome-cta:active {
+      transform: translateY(0);
+    }
+
+    body.dark .welcome-cta {
+      background: #ec4899;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.28);
+    }
+
+    body.dark .welcome-cta:hover {
+      background: #db2777;
+    }
+
+    .welcome-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .illustration-frame {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(157, 23, 77, 0.1), 0 4px 16px rgba(15, 39, 68, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: heroFloat 5.5s ease-in-out infinite;
+    }
+
+    body.dark .illustration-frame {
+      background: rgba(25, 22, 40, 0.76);
+      border-color: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    @keyframes heroFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .illustration-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .back-home-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--card);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Stepper */
+    .steps-wrap {
+      max-width: 1120px;
+      margin: 22px auto 18px;
+      padding: 0 24px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: var(--transition);
+      text-align: left;
+      width: 100%;
+    }
+
+    .step:hover:not(.disabled) {
+      border-color: var(--teal-border);
+      background: var(--surface);
+    }
+
+    .step.disabled {
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .step .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--line-soft);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .step-meta {
+      min-width: 0;
+    }
+
+    .step-label {
+      display: block;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      opacity: 0.85;
+      margin-top: 1px;
+    }
+
+    .step.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 155, 145, 0.1);
+    }
+
+    .step.active .num {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .step.done {
+      color: var(--green);
+      border-color: var(--green-border);
+      background: var(--card);
+    }
+
+    .step.done .num {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    /* Main Workspace Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+      min-width: 0;
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .card h2 {
+      font-family: var(--font-display);
+      margin: 0 0 5px;
+      font-size: 20px;
+      letter-spacing: -0.3px;
+      color: var(--navy);
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: panelIn 0.24s ease;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      background: var(--teal);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.2;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--teal-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 155, 145, 0.22);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn.secondary {
+      background: #0f2744;
+      color: #ffffff;
+    }
+
+    body.dark .btn.secondary {
+      background: #234268;
+    }
+
+    .btn.secondary:hover:not(:disabled) {
+      background: #17365d;
+      box-shadow: 0 6px 16px rgba(15, 39, 68, 0.22);
+    }
+
+    .btn.outline {
+      background: var(--card);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn.outline:hover:not(:disabled) {
+      background: var(--surface);
+      border-color: var(--teal);
+      color: var(--teal);
+      box-shadow: none;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--teal);
+      padding: 6px 10px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn.ghost:hover:not(:disabled) {
+      background: var(--teal-soft);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn.small {
+      padding: 9px 13px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn.full {
+      width: 100%;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .actions-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    .btn.outline .spinner {
+      border-color: rgba(15, 155, 145, 0.25);
+      border-top-color: var(--teal);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Form Controls */
+    .field {
+      margin: 14px 0;
+      min-width: 0;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: -0.05px;
+    }
+
+    .field-header label {
+      margin-bottom: 0;
+    }
+
+    .opt-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--grey-soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      letter-spacing: 0.2px;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    textarea.input {
+      min-height: auto;
+      line-height: 1.55;
+    }
+
+    select.input {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 38px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px 16px;
+      cursor: pointer;
+    }
+
+    input[type="date"].input {
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .input:hover:not(:disabled) {
+      border-color: var(--grey-border);
+      background: var(--card);
+    }
+
+    .input:focus {
+      border-color: var(--teal);
+      background: var(--card);
+      box-shadow: 0 0 0 3.5px rgba(13, 148, 136, 0.14);
+    }
+
+    .input.invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Transaction Type Radio Cards */
+    .types {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .type {
+      position: relative;
+    }
+
+    .type input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .type label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      background: var(--surface);
+      cursor: pointer;
+      color: var(--ink);
+      margin-bottom: 0;
+      transition: var(--transition);
+    }
+
+    .type label:hover {
+      border-color: var(--teal-border);
+      background: var(--card);
+    }
+
+    .type-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      margin-top: 2px;
+      flex-shrink: 0;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .type label b {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+      color: var(--navy);
+    }
+
+    .type label small {
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .type input:checked + label {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      box-shadow: 0 0 0 2px rgba(15, 155, 145, 0.1);
+    }
+
+    .type input:checked + label .type-dot {
+      border-color: var(--teal);
+      background: var(--teal);
+      box-shadow: inset 0 0 0 3px var(--teal-soft);
+    }
+
+    /* Drag & Drop Upload Box */
+    .upload-section {
+      display: grid;
+      gap: 14px;
+    }
+
+    .drop {
+      width: 100%;
+      min-height: 164px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 2px dashed var(--teal-border);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--teal-soft) 0%, var(--surface) 100%);
+      cursor: pointer;
+      text-align: center;
+      padding: 24px 20px;
+      transition: var(--transition);
+    }
+
+    .drop:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .drop.drag {
+      border-style: solid;
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      box-shadow: 0 0 0 4px rgba(15, 155, 145, 0.12);
+    }
+
+    .drop-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .drop strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .drop-browse {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .drop small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .drop-tips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .drop-tip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    /* Uploaded File Preview */
+    .preview-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--teal-border);
+      background: var(--surface);
+    }
+
+    .preview-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--card);
+      flex-shrink: 0;
+    }
+
+    .preview-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .preview-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0 18px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* Inline Alerts & Notices */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 12px;
+      border: 1px solid transparent;
+    }
+
+    .alert svg {
+      margin-top: 2px;
+    }
+
+    .alert.info {
+      background: var(--info-soft);
+      border-color: var(--info-border);
+      color: var(--info);
+    }
+
+    .alert.success {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .alert.error {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .alert.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin-top: 14px;
+    }
+
+    /* Extracted Summary Cards (Step 2) */
+    .extracted-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .extracted-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .extracted-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .conf-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+    }
+
+    .conf-pill.low {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .extracted-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .ex-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .ex-card label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .ex-card strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .ex-card .empty-val {
+      color: var(--muted);
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .extracted-notes {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-2);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    /* Complaint Letter & PDF Feature (Step 3) */
+    .doc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .doc-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .doc-meta strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .doc-meta small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .paper {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid var(--line);
+      border-top: 4px solid #0f2744;
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      white-space: pre-wrap;
+      line-height: 1.72;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 14.5px;
+      min-height: 220px;
+      max-height: 440px;
+      overflow: auto;
+      box-shadow: inset 0 1px 3px rgba(15, 39, 68, 0.04);
+    }
+
+    body.dark .paper {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #334155;
+    }
+
+    .paper-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 180px;
+      color: #64748b;
+      font-family: var(--font-sans);
+      gap: 8px;
+    }
+
+    /* Bank Selection & Send Summary (Steps 4 & 5) */
+    .bankinfo {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 13.5px;
+    }
+
+    .bank-grid-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .bank-kv label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .bank-kv span {
+      display: block;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .status-chip.verified {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-chip.unverified {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .bank-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .send-letter-preview {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 12.5px;
+      line-height: 1.6;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      color: var(--text-2);
+    }
+
+    /* Refund Tracking Section */
+    .tracking-card {
+      padding: 26px;
+    }
+
+    .tracking-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tracking-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 99px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--grey-soft);
+      border: 1px solid var(--grey-border);
+      color: var(--text-2);
+      transition: var(--transition);
+    }
+
+    .tracking-status-pill.active-blue {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue);
+    }
+
+    .tracking-status-pill.done-green {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .tracking-cards-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .rt-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+    }
+
+    .rt-summary-card:hover {
+      border-color: var(--blue-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rt-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rt-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .rt-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--blue-soft);
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .rt-icon-badge.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .rt-icon-badge.muted {
+      background: var(--grey-soft);
+      color: var(--muted);
+    }
+
+    .rt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--grey-soft);
+      color: var(--text-2);
+      border: 1px solid var(--grey-border);
+    }
+
+    .rt-badge.blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-border);
+    }
+
+    .rt-badge.green {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .rt-badge.warn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .rt-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rt-kv label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .rt-kv strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .rt-kv strong.empty {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rt-confirm-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .rt-confirm-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .rt-expected-date {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .rt-expected-date.empty {
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .rt-deadline-meta {
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    /* Horizontal 4-Stage Progress Stepper (Desktop) */
+    .rt-stepper-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+    }
+
+    .rt-stepper {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .rt-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    .rt-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 21px;
+      left: calc(50% + 24px);
+      right: calc(-50% + 24px);
+      height: 3px;
+      border-radius: 99px;
+      background: var(--grey-border);
+      transition: background-color 0.3s ease;
+    }
+
+    .rt-step.completed:not(:last-child)::after {
+      background: var(--green);
+    }
+
+    .rt-step.current:not(:last-child)::after {
+      background: linear-gradient(90deg, var(--blue) 0%, var(--grey-border) 100%);
+    }
+
+    .rt-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 2px solid var(--grey-border);
+      color: var(--grey);
+      transition: all 0.25s ease;
+      margin-bottom: 10px;
+    }
+
+    .rt-step.completed .rt-circle {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 138, 95, 0.2);
+    }
+
+    .rt-step.current .rt-circle {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.16);
+    }
+
+    .rt-step.upcoming .rt-circle {
+      background: var(--grey-soft);
+      border-color: var(--grey-border);
+      color: var(--grey);
+    }
+
+    .rt-step-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .rt-step.current .rt-step-label {
+      color: var(--blue);
+    }
+
+    .rt-step.completed .rt-step-label {
+      color: var(--green);
+    }
+
+    .rt-step.upcoming .rt-step-label {
+      color: var(--muted);
+    }
+
+    .rt-step-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+      max-width: 210px;
+    }
+
+    .rt-step.current .rt-step-sub {
+      color: var(--text-2);
+      font-weight: 500;
+    }
+
+    /* Bottom Informational Guidance Card */
+    .rt-info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--navy);
+      font-size: 13px;
+      line-height: 1.55;
+      transition: var(--transition);
+    }
+
+    .rt-info-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--blue-border);
+    }
+
+    .rt-info-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+      color: var(--navy);
+    }
+
+    .rt-info-card p {
+      margin: 0;
+      color: var(--text-2);
+    }
+
+    /* Visual Journey Strip (Payment Failure -> Bank Complaint -> RBI Escalation) */
+    .journey-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .journey-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .journey-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      color: var(--muted);
+    }
+
+    .journey-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .journey-node {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      min-width: 0;
+      transition: var(--transition);
+    }
+
+    .journey-node.current {
+      background: var(--card);
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+    }
+
+    .journey-node.completed {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .journey-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .journey-node.current .journey-icon {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+
+    .journey-node.completed .journey-icon {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .journey-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .journey-meta strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .journey-meta small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .journey-node.completed .journey-meta small {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .journey-node.current .journey-meta small {
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* RBI Ombudsman Escalation Section */
+    .ombudsman-card {
+      padding: 28px;
+      border-top: 3px solid var(--navy);
+    }
+
+    .ombudsman-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .omb-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .omb-stepper {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .ombudsman-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .omb-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .omb-panel:hover {
+      border-color: var(--grey-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .omb-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .omb-panel-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .omb-toggle-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .omb-toggle-card:hover {
+      border-color: var(--teal-border);
+    }
+
+    .omb-toggle-card input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--teal);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .omb-toggle-meta strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .omb-toggle-meta small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .omb-eligibility-box {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .omb-eligibility-box.eligible {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .omb-eligibility-box.wait {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .omb-eligibility-box.info {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .omb-elig-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .omb-elig-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--blue);
+    }
+
+    .omb-eligibility-box.eligible .omb-elig-icon {
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .omb-eligibility-box.wait .omb-elig-icon {
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .omb-eligibility-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .omb-eligibility-head strong {
+      font-size: 14.5px;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .omb-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .omb-metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+    }
+
+    .omb-metric label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .omb-metric strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .omb-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      border: 1px solid var(--amber-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .omb-scheme-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--text-2);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid var(--line);
+      margin: 0;
+    }
+
+    body.dark .omb-scheme-note {
+      background: rgba(11, 20, 33, 0.45);
+    }
+
+    .omb-doc-section {
+      margin-top: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .omb-claim-pills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .omb-claim-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+
+    .omb-claim-pill label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .omb-claim-pill strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .omb-claim-pill.total {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .omb-claim-pill.total strong {
+      color: var(--teal);
+    }
+
+    .omb-portal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .omb-instructions {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .omb-instructions h3 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .omb-instructions ol {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .omb-tracking-box {
+      margin-top: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .omb-tracking-subtitle {
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0;
+    }
+
+    .omb-tracking-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .omb-jump-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .smalltext {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* Toast Notifications */
+    .toast-stack {
+      position: fixed;
+      top: 76px;
+      right: 20px;
+      z-index: 60;
+      display: grid;
+      gap: 8px;
+      max-width: 360px;
+      width: calc(100vw - 40px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: toastIn 0.2s ease;
+    }
+
+    .toast.success {
+      border-left-color: var(--green);
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    .toast.info {
+      border-left-color: var(--info);
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .toast-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toast-content strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .toast-content span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .toast-close {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      padding: 2px;
+      line-height: 1;
+    }
+
+    .footer {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      padding: 18px 24px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .welcome-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 12px;
+        text-align: center;
+      }
+
+      .welcome-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .extracted-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tracking-cards-grid,
+      .ombudsman-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        padding: 12px 18px;
+      }
+
+      .header-pill,
+      .welcome-pill {
+        display: none;
+      }
+
+      .journey-steps,
+      .omb-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .omb-tracking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-nav {
+        padding: 16px 18px;
+      }
+
+      .welcome-hero {
+        padding: 8px 18px 36px;
+      }
+
+      .illustration-frame {
+        padding: 18px;
+        max-width: 360px;
+      }
+
+      .steps {
+        gap: 6px;
+      }
+
+      .step {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 10px 6px;
+        gap: 5px;
+      }
+
+      .step-sub {
+        display: none;
+      }
+
+      .step-label {
+        font-size: 11.5px;
+      }
+
+      .rt-kv-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /* Convert 4-stage horizontal timeline to vertical stepper on mobile */
+      .rt-stepper {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .rt-step {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        padding: 0 0 22px 0;
+        gap: 14px;
+      }
+
+      .rt-step:last-child {
+        padding-bottom: 0;
+      }
+
+      .rt-step:not(:last-child)::after {
+        top: 44px;
+        bottom: 0;
+        left: 20px;
+        right: auto;
+        width: 3px;
+        height: auto;
+      }
+
+      .rt-step.current:not(:last-child)::after {
+        background: linear-gradient(180deg, var(--blue) 0%, var(--grey-border) 100%);
+      }
+
+      .rt-circle {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+
+      .rt-step-content {
+        padding-top: 3px;
+      }
+
+      .rt-step-sub {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .header-inner,
+      .steps-wrap,
+      .container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .brand small {
+        display: none;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 16px;
+      }
+
+      .grid2,
+      .types,
+      .bank-grid-meta,
+      .extracted-grid,
+      .rt-kv-grid,
+      .omb-claim-pills,
+      .omb-tracking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .actions-group {
+        width: 100%;
+      }
+
+      .actions-group .btn,
+      .actions > .btn,
+      .omb-portal-actions .btn,
+      #updateRbiTrackingBtn {
+        flex: 1;
+        width: 100%;
+      }
+
+      .paper {
+        padding: 16px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- SCREEN 1: WELCOME LANDING PAGE -->
+  <div class="welcome-screen screen-enter" id="welcomeScreen">
+    <div class="welcome-orb one" aria-hidden="true"></div>
+    <div class="welcome-orb two" aria-hidden="true"></div>
+
+    <nav class="welcome-nav" aria-label="Welcome navigation">
+      <a class="brand" href="#welcome" id="welcomeBrandLink">
+        <div class="logo">N</div>
+        <div>
+          <div class="brand-title">
+            <span>NEX PAY</span>
+            <span class="brand-tag">Refund Desk</span>
+          </div>
+          <small>Smart Refund &amp; Bank Grievance Assistant</small>
+        </div>
+      </a>
+
+      <div class="welcome-nav-actions">
+        <div class="welcome-pill">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>RBI TAT Compliant</span>
+        </div>
+      </div>
+    </nav>
+
+    <section class="welcome-hero">
+      <div>
+        <div class="welcome-eyebrow">
+          <span class="welcome-eyebrow-dot"></span>
+          <span>Failed Payment Refund Assistant</span>
+        </div>
+        <h1 class="welcome-title">Get Your Failed Payment Refund, Without the Chase.</h1>
+        <p class="welcome-desc">NexPay helps you understand failed payments, generate formal bank complaints, and track RBI refund deadlines effortlessly.</p>
+        <button type="button" class="welcome-cta" id="getStartedBtn">
+          <span>Get Started</span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="welcome-visual" aria-hidden="true">
+        <div class="illustration-frame">
+          <svg viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="walletBody" x1="64" y1="108" x2="326" y2="274" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#102b4e"/>
+                <stop offset="100%" stop-color="#1e4473"/>
+              </linearGradient>
+              <linearGradient id="cardPeek" x1="115" y1="56" x2="295" y2="155" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+              <linearGradient id="refundOrb" x1="252" y1="54" x2="348" y2="150" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#14b8a6"/>
+                <stop offset="100%" stop-color="#0f9b91"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft backdrop shapes -->
+            <circle cx="212" cy="172" r="132" fill="#fce7f3" opacity="0.85"/>
+            <circle cx="326" cy="96" r="56" fill="#fbcfe8" opacity="0.55"/>
+            <circle cx="96" cy="248" r="42" fill="#ccfbf1" opacity="0.65"/>
+
+            <!-- Peeking payment card -->
+            <rect x="108" y="64" width="200" height="118" rx="18" transform="rotate(-6 108 64)" fill="url(#cardPeek)"/>
+            <rect x="128" y="88" width="38" height="26" rx="6" transform="rotate(-6 128 88)" fill="#fdf2f8" opacity="0.85"/>
+            <rect x="134" y="130" width="96" height="8" rx="4" transform="rotate(-6 134 130)" fill="#fdf2f8" opacity="0.65"/>
+
+            <!-- Main wallet -->
+            <rect x="70" y="114" width="256" height="162" rx="26" fill="url(#walletBody)"/>
+            <rect x="86" y="130" width="224" height="130" rx="18" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+            <!-- Wallet clasp -->
+            <rect x="266" y="170" width="76" height="52" rx="16" fill="#173d65" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+            <circle cx="292" cy="196" r="9" fill="#f9a8d4"/>
+
+            <!-- Rupee symbol & lines on wallet -->
+            <circle cx="132" cy="194" r="24" fill="#ffffff" fill-opacity="0.12"/>
+            <path d="M124 184h16M124 191h16M124 198l11 11M124 198h5a5.5 5.5 0 0 0 0-11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="170" y="182" width="72" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.28"/>
+            <rect x="170" y="199" width="48" height="8" rx="4" fill="#ffffff" fill-opacity="0.18"/>
+
+            <!-- Floating refund cycle badge -->
+            <circle cx="300" cy="100" r="44" fill="#ffffff"/>
+            <circle cx="300" cy="100" r="38" fill="url(#refundOrb)"/>
+            <path d="M316 95a17 17 0 0 0-30-6m-2 16a17 17 0 0 0 30 6" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <polyline points="282 82 285 92 295 89" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="318 118 315 108 305 111" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Floating RBI protection pill -->
+            <rect x="52" y="246" width="174" height="46" rx="14" fill="#ffffff"/>
+            <rect x="52.75" y="246.75" width="172.5" height="44.5" rx="13.25" stroke="#e2e9f1" stroke-width="1.5"/>
+            <circle cx="78" cy="269" r="13" fill="#ecfdf5"/>
+            <path d="m73 269 3.5 3.5L83 265" stroke="#0f8a5f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="100" y="261" width="98" height="7" rx="3.5" fill="#0f2744"/>
+            <rect x="100" y="273" width="68" height="6" rx="3" fill="#94a3b8"/>
+
+            <!-- Subtle sparkles -->
+            <path d="M68 92l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" fill="#ec4899" opacity="0.65"/>
+            <path d="M360 226l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5 2.5-6Z" fill="#0f9b91" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SCREEN 2: EXISTING NEXPAY APPLICATION -->
+  <div class="app-screen hidden" id="appScreen">
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button type="button" class="back-home-btn" id="backHomeBtn" aria-label="Back to welcome page">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Home</span>
+          </button>
+          <a class="brand" href="#welcome" id="appBrandLink">
+            <div class="logo">N</div>
+            <div>
+              <div class="brand-title">
+                <span>NEX PAY</span>
+                <span class="brand-tag">Refund Desk</span>
+              </div>
+              <small>Smart Refund &amp; Bank Grievance Assistant</small>
+            </div>
+          </a>
+        </div>
+
+        <div class="header-right">
+          <div class="header-pill" title="RBI Harmonisation of Turn Around Time for Failed Transactions">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>RBI TAT Rules · ₹100/day</span>
+          </div>
+          <button class="iconbtn" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+            <span class="iconbtn-badge">
+              <svg class="icon icon-sm" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </span>
+            <span id="themeLabel">Dark mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+  <nav class="steps-wrap" aria-label="Workflow">
+    <div class="steps">
+      <button type="button" class="step active" data-step="0">
+        <span class="num">1</span>
+        <span class="step-meta"><span class="step-label">Upload Proof</span><span class="step-sub">Screenshot / SMS</span></span>
+      </button>
+      <button type="button" class="step disabled" data-step="1">
+        <span class="num">2</span>
+        <span class="step-meta"><span class="step-label">Review Details</span><span class="step-sub">Verify &amp; edit</span></span>
+      </button>
+      <button type="button" class="step disabled" data-step="2">
+        <span class="num">3</span>
+        <span class="step-meta"><span class="step-label">Complaint Letter</span><span class="step-sub">PDF &amp; copy</span></span>
+      </button>
+      <button type="button" class="step disabled" data-step="3">
+        <span class="num">4</span>
+        <span class="step-meta"><span class="step-label">Choose Bank</span><span class="step-sub">Official contacts</span></span>
+      </button>
+      <button type="button" class="step disabled" data-step="4">
+        <span class="num">5</span>
+        <span class="step-meta"><span class="step-label">Ready to Send</span><span class="step-sub">Final review</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="container" id="workspace">
+    <!-- VISUAL JOURNEY PROGRESS INDICATOR -->
+    <section class="journey-card" id="journeyCard" aria-label="Resolution progress">
+      <div class="journey-top">
+        <span class="journey-title">Resolution Journey</span>
+        <span class="rt-badge" id="journeyOverallBadge">Step 1: Payment Failure</span>
+      </div>
+      <ol class="journey-steps" id="journeySteps"></ol>
+    </section>
+
+    <section class="card">
+      <!-- PANEL 0: UPLOAD & MANUAL ENTRY -->
+      <div class="panel active" id="panel0">
+        <div class="panel-head">
+          <div>
+            <h2>Upload payment proof</h2>
+            <p class="sub">Drop a failed transaction screenshot, paste your bank SMS, or enter details manually below.</p>
+          </div>
+          <span class="panel-badge">Step 1 of 5</span>
+        </div>
+
+        <div class="upload-section">
+          <label class="drop" id="drop" for="shot">
+            <div class="drop-icon">
+              <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <strong>Drag &amp; drop payment screenshot, or <span class="drop-browse">browse file</span></strong>
+            <small>Supports PNG, JPG, or WebP · Maximum file size 5 MB</small>
+            <div class="drop-tips">
+              <span class="drop-tip">UPI App Screenshot</span>
+              <span class="drop-tip">12-Digit UTR Visible</span>
+              <span class="drop-tip">Amount &amp; Date Clear</span>
+            </div>
+            <input id="shot" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          </label>
+
+          <div class="preview-card hidden" id="shotPreviewCard">
+            <img id="shotPreviewImg" class="preview-thumb" alt="Uploaded payment screenshot preview">
+            <div class="preview-meta">
+              <div class="preview-name" id="shotPreviewName">screenshot.png</div>
+              <div class="preview-sub">
+                <span id="shotPreviewSize">0 KB</span>
+                <span class="preview-badge">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Ready to extract
+                </span>
+              </div>
+            </div>
+            <button type="button" class="btn outline small" id="clearShotBtn">Remove</button>
+          </div>
+
+          <div class="field" style="margin: 2px 0 0;">
+            <div class="field-header">
+              <label for="smsText">Or paste bank / UPI SMS</label>
+              <button type="button" class="btn ghost" id="fillSampleSmsBtn">Fill sample SMS</button>
+            </div>
+            <textarea class="input" id="smsText" rows="3" autocomplete="off" placeholder="Example: Your UPI txn of Rs 1500 to Zomato on 28 Nov 2026 ref 429876543210 has FAILED. Amount debited from HDFC Bank."></textarea>
+          </div>
+
+          <button class="btn full" id="extractBtn" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M18.36 5.64l-2.12 2.12"/><path d="M21 12h-3"/><path d="M5.64 5.64l2.12 2.12"/><path d="M3 12h3"/><rect x="8" y="8" width="8" height="8" rx="2"/></svg>
+            <span>Read payment details</span>
+          </button>
+
+          <div class="alert hidden" id="extractBanner" role="status"></div>
+          <p class="smalltext hidden" id="extractMsg"></p>
+        </div>
+
+        <div class="section-divider">Or enter transaction details manually</div>
+
+        <div class="field">
+          <label>Transaction type</label>
+          <div class="types">
+            <div class="type">
+              <input type="radio" name="type" id="p2p" value="p2p" checked>
+              <label for="p2p">
+                <span class="type-dot"></span>
+                <span><b>UPI to person</b><small>RBI deadline: T+1 day</small></span>
+              </label>
+            </div>
+            <div class="type">
+              <input type="radio" name="type" id="merchant" value="merchant">
+              <label for="merchant">
+                <span class="type-dot"></span>
+                <span><b>UPI merchant</b><small>RBI deadline: T+5 days</small></span>
+              </label>
+            </div>
+            <div class="type">
+              <input type="radio" name="type" id="imps" value="imps">
+              <label for="imps">
+                <span class="type-dot"></span>
+                <span><b>IMPS transfer</b><small>RBI deadline: T+1 day</small></span>
+              </label>
+            </div>
+            <div class="type">
+              <input type="radio" name="type" id="atm" value="atm">
+              <label for="atm">
+                <span class="type-dot"></span>
+                <span><b>ATM cash not given</b><small>RBI deadline: T+5 days</small></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="amount">Amount debited (₹)</label>
+            <input class="input tabular" id="amount" type="number" min="1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ref">Reference / UTR ID</label>
+            <input class="input mono" id="ref" maxlength="20" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bank">Bank or payment app</label>
+          <input class="input" id="bank" autocomplete="off">
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="tdate">Payment date</label>
+            <input class="input" id="tdate" type="date" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="today">Check date</label>
+            <input class="input" id="today" type="date" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="name">Account holder name</label>
+            <input class="input" id="name" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile (10 digits)</label>
+            <input class="input tabular" id="mobile" maxlength="10" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+
+        <button class="btn secondary full" id="checkBtn" type="button">
+          <span>Review &amp; check refund</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+
+        <div class="notice">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>Security reminder: Never share or enter your UPI PIN, OTP, CVV, or net-banking password anywhere.</span>
+        </div>
+      </div>
+
+      <!-- PANEL 1: REVIEW & EDIT DETAILS -->
+      <div class="panel" id="panel1">
+        <div class="panel-head">
+          <div>
+            <h2>Review transaction details</h2>
+            <p class="sub">Verify the extracted or entered values below. Edit any field before calculating your refund deadline.</p>
+          </div>
+          <span class="panel-badge">Step 2 of 5</span>
+        </div>
+
+        <div class="extracted-box" id="extractedSummaryBox">
+          <div class="extracted-head">
+            <div class="extracted-title">
+              <svg class="icon icon-sm" style="color:var(--teal)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+              <span id="extractedSourceTitle">Transaction Snapshot</span>
+            </div>
+            <span class="conf-pill" id="confidenceBadge">Ready to verify</span>
+          </div>
+          <div class="extracted-grid" id="extractedCards"></div>
+          <div class="extracted-notes hidden" id="extractedNotes"></div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="checkType">Transaction type</label>
+            <select class="input" id="checkType" autocomplete="off">
+              <option value="p2p">UPI to person (T+1)</option>
+              <option value="merchant">UPI merchant (T+5)</option>
+              <option value="imps">IMPS transfer (T+1)</option>
+              <option value="atm">ATM cash not dispensed (T+5)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="checkAmount">Amount debited (₹)</label>
+            <input class="input tabular" id="checkAmount" type="number" min="1" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="checkRef">Reference / UTR ID</label>
+            <input class="input mono" id="checkRef" maxlength="20" autocomplete="off">
+            <div class="field-hint">6 to 20 characters (usually 12-digit UTR)</div>
+          </div>
+          <div class="field">
+            <label for="checkBank">Bank / payment app</label>
+            <input class="input" id="checkBank" maxlength="80" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="checkDate">Transaction date</label>
+            <input class="input" id="checkDate" type="date" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="checkToday">Check date</label>
+            <input class="input" id="checkToday" type="date" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="checkName">Account holder name</label>
+            <input class="input" id="checkName" maxlength="80" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="checkMobile">Mobile (10 digits)</label>
+            <input class="input tabular" id="checkMobile" maxlength="10" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="alert hidden" id="checkErrorBanner" role="alert"></div>
+
+        <div class="notice" id="checkNote">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Confirm that the UTR/reference ID, amount, and transaction date match your bank statement or SMS.</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn outline" id="backUpload" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Back</span>
+          </button>
+          <button class="btn" id="confirmCheck" type="button">
+            <span>Confirm &amp; calculate</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 2: COMPLAINT LETTER & PDF -->
+      <div class="panel" id="panel2">
+        <div class="panel-head">
+          <div>
+            <h2>Formal complaint letter</h2>
+            <p class="sub">Generated from your confirmed transaction timeline and RBI circular DPSS.CO.PD No.629/02.01.014/2019-20.</p>
+          </div>
+          <span class="panel-badge">Step 3 of 5</span>
+        </div>
+
+        <div class="doc-toolbar">
+          <div class="doc-meta">
+            <div class="doc-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div>
+              <strong id="docTitle">Formal Grievance Letter</strong>
+              <small id="docMetaSub">Calculated locally · Ready to download or print</small>
+            </div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn small" id="downloadPdfBtn" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download PDF</span>
+            </button>
+            <button class="btn outline small" id="printLetter" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print</span>
+            </button>
+            <button class="btn outline small" id="copyLetter" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="paper" id="paper">
+          <div class="paper-empty">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Your complaint letter will appear here once transaction details are confirmed.</span>
+          </div>
+        </div>
+
+        <div class="alert hidden" id="letterBanner" role="status"></div>
+        <p id="copyMsg" class="smalltext hidden"></p>
+
+        <div class="actions">
+          <button class="btn outline" id="backReview" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Edit details</span>
+          </button>
+          <button class="btn" id="toBank" type="button">
+            <span>Choose bank channel</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 3: CHOOSE BANK -->
+      <div class="panel" id="panel3">
+        <div class="panel-head">
+          <div>
+            <h2>Contact your bank</h2>
+            <p class="sub">Select the bank your account was debited from to view its grievance email, helpline, and official portal.</p>
+          </div>
+          <span class="panel-badge">Step 4 of 5</span>
+        </div>
+
+        <div class="field">
+          <label for="bankSelect">Select issuing bank</label>
+          <select class="input" id="bankSelect"></select>
+        </div>
+
+        <div class="bankinfo" id="bankInfo"></div>
+        <div class="alert warn hidden" id="bankBanner"></div>
+        <p id="bankMsg" class="smalltext hidden"></p>
+
+        <div class="bank-actions">
+          <a class="btn small" id="callBtn" href="#">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Call helpline</span>
+          </a>
+          <button class="btn small" id="gmailBtn" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Open Gmail draft</span>
+          </button>
+          <a class="btn small secondary" id="portalBtn" href="#" target="_blank" rel="noopener">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>Bank portal</span>
+          </a>
+          <button class="btn small outline" id="copyEmailBtn" type="button">Copy email details</button>
+          <button class="btn small outline" id="copySubjectBtn" type="button">Copy subject</button>
+        </div>
+
+        <div class="actions">
+          <button class="btn outline" id="backLetter" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Letter</span>
+          </button>
+          <button class="btn" id="toSend" type="button">
+            <span>Review &amp; send</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL 4: READY TO SEND -->
+      <div class="panel" id="panel4">
+        <div class="panel-head">
+          <div>
+            <h2>Ready to send</h2>
+            <p class="sub">Review your recipient, subject, and letter below, then open Gmail or use your bank's grievance portal to submit.</p>
+          </div>
+          <span class="panel-badge">Step 5 of 5</span>
+        </div>
+
+        <div class="bankinfo" id="sendSummary"></div>
+
+        <div class="actions">
+          <button class="btn outline" id="backBank" type="button">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <span>Back</span>
+          </button>
+          <div class="actions-group">
+            <button class="btn outline" id="sendDownloadPdf" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download PDF</span>
+            </button>
+            <button class="btn" id="sendGmail" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Open Gmail draft</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>NEX PAY prepares your draft locally and does not send emails or file complaints automatically. Please review and send it yourself.</span>
+        </div>
+
+        <div class="omb-jump-bar">
+          <span class="smalltext">Already complained to your bank and got no reply or an unsatisfactory response?</span>
+          <button type="button" class="btn small outline" id="jumpToOmbudsmanBtn">Escalate to RBI Ombudsman</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFUND TRACKING SECTION -->
+    <section class="card tracking-card" id="refundTracking" aria-labelledby="refundTrackingHeading">
+      <div class="tracking-header">
+        <div>
+          <h2 id="refundTrackingHeading">Refund Tracking</h2>
+          <p class="sub" id="trackingSubtitle">Complete Step 2 to calculate your refund deadline and track complaint progress.</p>
+        </div>
+        <span class="tracking-status-pill" id="trackingStatusPill">Awaiting details</span>
+      </div>
+
+      <div class="tracking-cards-grid" id="trackingSummaryCards"></div>
+
+      <div class="rt-stepper-wrap">
+        <ol class="rt-stepper" id="refundStepper" aria-label="Refund tracking stages"></ol>
+      </div>
+
+      <div class="rt-info-card" id="trackingInfoCard"></div>
+    </section>
+
+    <!-- ESCALATE TO RBI OMBUDSMAN SECTION -->
+    <section class="card ombudsman-card hidden" id="rbiOmbudsmanCard" aria-labelledby="rbiOmbudsmanHeading">
+      <div class="ombudsman-header">
+        <div>
+          <div class="omb-eyebrow">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Reserve Bank – Integrated Ombudsman Scheme, 2021</span>
+          </div>
+          <h2 id="rbiOmbudsmanHeading">Escalate to RBI Ombudsman</h2>
+          <p class="sub" id="ombudsmanSubtitle">Track your bank's response, check escalation eligibility, and prepare a formal complaint for the official RBI portal.</p>
+        </div>
+        <span class="tracking-status-pill" id="ombudsmanStatusPill">Track bank response</span>
+      </div>
+
+      <!-- 5-Stage RBI Escalation Timeline -->
+      <div class="rt-stepper-wrap">
+        <ol class="rt-stepper omb-stepper" id="ombudsmanStepper" aria-label="RBI Ombudsman escalation timeline"></ol>
+      </div>
+
+      <!-- Bank Complaint Tracking & Eligibility Checker -->
+      <div class="ombudsman-grid">
+        <div class="omb-panel">
+          <div class="omb-panel-head">
+            <h3 class="omb-panel-title">
+              <span class="rt-icon-badge"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+              <span>Bank Complaint Status</span>
+            </h3>
+            <span class="rt-badge" id="bankStatusBadge">Not recorded</span>
+          </div>
+
+          <label class="omb-toggle-card" for="bankComplaintSubmitted">
+            <div class="omb-toggle-meta">
+              <strong>Complaint submitted to bank</strong>
+              <small>Confirm once you have sent the complaint via email or bank portal.</small>
+            </div>
+            <input type="checkbox" id="bankComplaintSubmitted" autocomplete="off">
+          </label>
+
+          <div class="grid2" style="margin-bottom:0">
+            <div class="field" style="margin-bottom:0">
+              <label for="bankComplaintDate">Bank complaint submission date</label>
+              <input class="input" id="bankComplaintDate" type="date" autocomplete="off">
+              <div class="field-hint">Date you sent the complaint to your bank.</div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="bankComplaintRef">
+                <span>Bank complaint reference number</span>
+                <span class="opt-tag">Optional</span>
+              </label>
+              <input class="input mono" id="bankComplaintRef" maxlength="60" autocomplete="off" placeholder="e.g. SR202611051234">
+              <div class="field-hint">Leave this empty if the bank has not provided a reference number yet.</div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0">
+            <label for="bankComplaintStatus">Bank response status</label>
+            <select class="input" id="bankComplaintStatus" autocomplete="off">
+              <option value="waiting">Waiting for bank response</option>
+              <option value="responded">Bank responded</option>
+              <option value="unsatisfactory">Response unsatisfactory</option>
+              <option value="resolved">Issue resolved</option>
+              <option value="no_response">No response received</option>
+            </select>
+            <div class="field-hint">Update this status as your bank replies or if 30 days pass without resolution.</div>
+          </div>
+
+          <div class="field hidden" id="bankResponseWrap" style="margin-bottom:0">
+            <label for="bankResponseText">
+              <span>Bank response summary</span>
+              <span class="opt-tag">Optional</span>
+            </label>
+            <textarea class="input" id="bankResponseText" rows="2" autocomplete="off" placeholder="Paste or summarize the bank's reply or reason for rejection."></textarea>
+            <div class="field-hint">Included automatically in the RBI Ombudsman complaint document when provided.</div>
+          </div>
+
+          <div class="field" style="margin-bottom:0">
+            <label for="customerEmail">
+              <span>Your email address</span>
+              <span class="opt-tag">Optional</span>
+            </label>
+            <input class="input" id="customerEmail" type="email" maxlength="120" autocomplete="off" placeholder="name@example.com">
+            <div class="field-hint">Included in the complainant contact block if provided.</div>
+          </div>
+        </div>
+
+        <div class="omb-panel">
+          <div class="omb-panel-head">
+            <h3 class="omb-panel-title">
+              <span class="rt-icon-badge"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              <span>RBI Escalation Eligibility Checker</span>
+            </h3>
+            <span class="rt-badge" id="ombEligibilityBadge">Checking…</span>
+          </div>
+
+          <div class="omb-eligibility-box info" id="ombEligibilityBox" aria-live="polite">
+            <div class="omb-elig-top">
+              <span class="omb-elig-icon" id="ombEligIcon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+              <div style="min-width:0;flex:1;">
+                <div class="omb-eligibility-head">
+                  <strong id="ombEligibilityTitle">Record your bank complaint details</strong>
+                </div>
+                <p class="smalltext" id="ombEligibilityDesc" style="color:var(--text-2);margin-top:4px;">Mark whether you submitted your complaint to the bank and enter the submission date to check RBI Ombudsman eligibility.</p>
+              </div>
+            </div>
+            <div class="omb-metrics hidden" id="ombMetricsRow"></div>
+            <div class="omb-countdown hidden" id="ombCountdown"></div>
+            <p class="omb-scheme-note">
+              <svg class="icon icon-sm" style="color:var(--navy);margin-top:1px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span id="ombSchemeNote">Eligibility is subject to Reserve Bank – Integrated Ombudsman Scheme, 2021 (RB-IOS) requirements.</span>
+            </p>
+          </div>
+
+          <div class="alert hidden" id="ombErrorBanner" role="alert"></div>
+
+          <button type="button" class="btn full hidden" id="generateRbiBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+            <span>Generate RBI Ombudsman Complaint</span>
+          </button>
+
+          <div class="notice" style="margin-top:auto">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span>NEX PAY prepares your escalation document locally and directs you to <strong>cms.rbi.org.in</strong>. NEX PAY does not submit complaints directly to the RBI.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated RBI Complaint Document & Actions -->
+      <div class="omb-doc-section hidden" id="ombDocSection">
+        <div class="doc-toolbar">
+          <div class="doc-meta">
+            <div class="doc-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <strong id="rbiDocTitle">RBI Ombudsman Escalation Complaint</strong>
+              <small id="rbiDocMetaSub">Prepared under Reserve Bank – Integrated Ombudsman Scheme, 2021</small>
+            </div>
+          </div>
+          <div class="doc-actions">
+            <button class="btn outline small" id="copyRbiLetterBtn" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+            <button class="btn outline small" id="printRbiLetterBtn" type="button">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="omb-claim-pills" id="rbiClaimPills"></div>
+
+        <div class="paper" id="rbiPaper"></div>
+
+        <div class="omb-portal-actions">
+          <button type="button" class="btn" id="downloadRbiPdfBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download RBI Complaint</span>
+          </button>
+          <a class="btn secondary" id="openRbiPortalBtn" href="https://cms.rbi.org.in" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>File Complaint on RBI Portal</span>
+          </a>
+        </div>
+
+        <div class="omb-instructions">
+          <h3>How to complete your submission on the RBI CMS Portal</h3>
+          <ol>
+            <li>Click <strong>Download RBI Complaint</strong> above to save the formal escalation document as a PDF.</li>
+            <li>Click <strong>File Complaint on RBI Portal</strong> to open the official RBI Complaint Management System (<strong>https://cms.rbi.org.in</strong>) and select <em>File a Complaint</em>.</li>
+            <li>Enter your bank details, transaction UTR, and paste or attach the downloaded RBI Complaint PDF along with your payment screenshot, bank statement, and prior bank complaint proof.</li>
+            <li>After submitting on the RBI portal, note your RBI complaint number and update the tracking section below.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- RBI Complaint Tracking Section -->
+      <div class="omb-tracking-box" id="rbiTrackingBox">
+        <div class="omb-panel-head">
+          <h3 class="omb-panel-title">
+            <span class="rt-icon-badge" id="rbiTrackIcon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+            <span>RBI Ombudsman Complaint Tracking</span>
+          </h3>
+          <span class="rt-badge" id="rbiTrackBadge">Not submitted yet</span>
+        </div>
+
+        <p class="omb-tracking-subtitle">
+          <svg class="icon icon-sm" style="color:var(--navy);margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>NEX PAY does not file complaints directly with the RBI. After you complete submission on the official RBI CMS portal (<strong>cms.rbi.org.in</strong>), enter your RBI complaint number and submission date below to track its status.</span>
+        </p>
+
+        <div class="omb-tracking-grid">
+          <div class="field" style="margin-bottom:0">
+            <label for="rbiSubmittedDate">Complaint submitted date</label>
+            <input class="input" id="rbiSubmittedDate" type="date" autocomplete="off">
+            <div class="field-hint">Date filed on the RBI CMS portal.</div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="rbiComplaintNumber">RBI complaint number</label>
+            <input class="input mono" id="rbiComplaintNumber" maxlength="60" autocomplete="off" placeholder="e.g. N2026270123456">
+            <div class="field-hint">Issued by cms.rbi.org.in after filing.</div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="rbiStatus">Status</label>
+            <select class="input" id="rbiStatus" autocomplete="off">
+              <option value="not_submitted">Not submitted yet</option>
+              <option value="prepared">Prepared — ready for RBI portal</option>
+              <option value="submitted">Submitted on RBI CMS Portal</option>
+              <option value="under_review">Under RBI Ombudsman Review</option>
+              <option value="awaiting_bank">Bank Response Requested by RBI</option>
+              <option value="resolved">Resolved / Closed</option>
+            </select>
+            <div class="field-hint">Update manually as your RBI case progresses.</div>
+          </div>
+        </div>
+
+        <div class="rt-confirm-footer" style="padding-top:12px;">
+          <span class="rt-confirm-hint" id="rbiTrackSummary" aria-live="polite">Update your RBI submission date, complaint number, and status manually after filing on cms.rbi.org.in.</span>
+          <button type="button" class="btn secondary" id="updateRbiTrackingBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Update RBI Status</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span><strong>NEX PAY</strong> · Smart Refund &amp; Bank Grievance Assistant</span>
+    <span>Privacy-first: No UPI PINs, OTPs, or credentials collected · Drafts reviewed by you before sending</span>
+  </footer>
+  </div>
+
+  <script>
+    const RULES = {
+      p2p: { label: "UPI payment to a person", days: 1 },
+      merchant: { label: "UPI payment to a merchant", days: 5 },
+      imps: { label: "IMPS transfer", days: 1 },
+      atm: { label: "ATM cash not dispensed", days: 5 }
+    };
+
+    const VALID_TYPES = new Set(Object.keys(RULES));
+    const $ = id => document.getElementById(id);
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const parse = s => new Date(s + "T00:00:00");
+    const fmt = d => d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    const money = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+    const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const today = new Date();
+
+    let currentStep = 0;
+    let maxReachedStep = 0;
+    let lastCase = null;
+    let lastEval = null;
+    let lastExtracted = null;
+    let letterText = "";
+    let previewObjectUrl = null;
+    let submissionState = { openedChannel: null, sent: false, sentAt: null };
+
+    // Icons helper for JS-rendered elements
+    const ICONS = {
+      check: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      alert: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+      clock: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      info: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+      calendar: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+      send: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+      refresh: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
+      fileCheck: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>',
+      wallet: '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>'
+    };
+
+    // Toast notification system
+    function showToast(type, title, message) {
+      const stack = $("toastStack");
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      const icon = type === "success" ? ICONS.check : type === "error" ? ICONS.alert : ICONS.info;
+      el.innerHTML = `
+        <span style="color:var(--${type === "success" ? "green" : type === "error" ? "danger" : "info"});margin-top:2px;">${icon}</span>
+        <div class="toast-content">
+          <strong>${esc(title)}</strong>
+          ${message ? `<span>${esc(message)}</span>` : ""}
+        </div>
+        <button type="button" class="toast-close" aria-label="Dismiss">&times;</button>
+      `;
+      el.querySelector(".toast-close").onclick = () => el.remove();
+      stack.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 3600);
+    }
+
+    function setBanner(id, type, message) {
+      const el = $(id);
+      if (!message) {
+        el.className = "alert hidden";
+        el.innerHTML = "";
+        return;
+      }
+      const icon = type === "success" ? ICONS.check : type === "error" ? ICONS.alert : ICONS.info;
+      el.className = `alert ${type}`;
+      el.innerHTML = `${icon}<span>${esc(message)}</span>`;
+    }
+
+    // Navigation & Stepper
+    function gotoStep(n, skipScroll = false) {
+      currentStep = n;
+      if (n > maxReachedStep) maxReachedStep = n;
+      document.querySelectorAll(".panel").forEach((p, i) => p.classList.toggle("active", i === n));
+      document.querySelectorAll(".step").forEach((s, i) => {
+        s.classList.toggle("active", i === n);
+        s.classList.toggle("done", i < n);
+        s.classList.toggle("disabled", i > maxReachedStep);
+        s.querySelector(".num").innerHTML = i < n ? ICONS.check : String(i + 1);
+      });
+      renderRefundTracking();
+      if (!skipScroll) $("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Two-Screen Navigation: Welcome Landing Page <-> Refund Application
+    function showScreen(target) {
+      const welcome = $("welcomeScreen");
+      const app = $("appScreen");
+      const showApp = target === "app";
+
+      welcome.classList.toggle("hidden", showApp);
+      app.classList.toggle("hidden", !showApp);
+
+      const activeEl = showApp ? app : welcome;
+      activeEl.classList.remove("screen-enter");
+      void activeEl.offsetWidth;
+      activeEl.classList.add("screen-enter");
+
+      if (showApp) {
+        gotoStep(0, true);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    $("getStartedBtn").onclick = () => showScreen("app");
+    $("backHomeBtn").onclick = () => showScreen("welcome");
+    $("appBrandLink").onclick = (e) => { e.preventDefault(); showScreen("welcome"); };
+    $("welcomeBrandLink").onclick = (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+    document.querySelectorAll(".step").forEach(s => {
+      s.addEventListener("click", () => {
+        const n = Number(s.dataset.step);
+        if (n <= maxReachedStep) gotoStep(n);
+      });
+    });
+
+    // Dark Mode Toggle
+    $("themeToggle").onclick = () => {
+      const dark = document.body.classList.toggle("dark");
+      $("themeToggle").setAttribute("aria-pressed", dark ? "true" : "false");
+      $("themeLabel").textContent = dark ? "Light mode" : "Dark mode";
+      $("themeIcon").innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+        : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    };
+
+    // Sample SMS Helper
+    const SAMPLE_SMS = "Your UPI txn of Rs 1500 to Zomato on " + fmt(new Date(today.getTime() - 7 * 86400000)) + " ref 429876543210 has FAILED. Amount debited from HDFC Bank.";
+    $("fillSampleSmsBtn").onclick = () => {
+      $("smsText").value = SAMPLE_SMS;
+      setBanner("extractBanner", "info", "Sample SMS filled. Click 'Read payment details' to extract fields.");
+    };
+
+    // File Preview & Drag/Drop
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function clearShot() {
+      $("shot").value = "";
+      if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+      }
+      $("shotPreviewCard").classList.add("hidden");
+      $("extractMsg").textContent = "";
+    }
+
+    function handleSelectedFile(file) {
+      if (!file) {
+        clearShot();
+        return;
+      }
+      const allowed = ["image/png", "image/jpeg", "image/webp"];
+      if (!allowed.includes(file.type)) {
+        clearShot();
+        setBanner("extractBanner", "error", "Unsupported file type. Please upload a PNG, JPG, or WebP screenshot.");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        clearShot();
+        setBanner("extractBanner", "error", "File is larger than 5 MB. Please upload a smaller screenshot.");
+        return;
+      }
+      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = URL.createObjectURL(file);
+      $("shotPreviewImg").src = previewObjectUrl;
+      $("shotPreviewName").textContent = file.name;
+      $("shotPreviewSize").textContent = `${formatBytes(file.size)} · ${file.type.replace("image/", "").toUpperCase()}`;
+      $("shotPreviewCard").classList.remove("hidden");
+      $("extractMsg").textContent = file.name;
+      setBanner("extractBanner", "info", "Screenshot attached. Click 'Read payment details' to extract transaction info.");
+    }
+
+    const drop = $("drop");
+    ["dragover", "dragenter"].forEach(e => drop.addEventListener(e, ev => {
+      ev.preventDefault();
+      drop.classList.add("drag");
+    }));
+    ["dragleave", "drop"].forEach(e => drop.addEventListener(e, ev => {
+      ev.preventDefault();
+      drop.classList.remove("drag");
+    }));
+    drop.addEventListener("drop", ev => {
+      if (ev.dataTransfer.files.length) {
+        try {
+          $("shot").files = ev.dataTransfer.files;
+        } catch {}
+        handleSelectedFile(ev.dataTransfer.files[0]);
+      }
+    });
+    $("shot").addEventListener("change", () => handleSelectedFile($("shot").files[0]));
+    $("clearShotBtn").onclick = () => {
+      clearShot();
+      setBanner("extractBanner", null, "");
+    };
+
+    // Extracted Transaction Snapshot Cards (Step 2)
+    function renderExtractedCards(data, isExtracted) {
+      const box = $("extractedSummaryBox");
+      const grid = $("extractedCards");
+      const badge = $("confidenceBadge");
+      const notes = $("extractedNotes");
+      const title = $("extractedSourceTitle");
+
+      if (!data) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+
+      const typeVal = VALID_TYPES.has(data.txn_type) ? data.txn_type : $("checkType").value;
+      const typeLabel = RULES[typeVal]?.label || "Unknown type";
+      const bankDisplay = [data.bank, data.app].filter(Boolean).join(" via ") || $("checkBank").value || "Not detected";
+
+      if (isExtracted) {
+        title.textContent = "Extracted Transaction Details";
+        const pct = Math.round((Number(data.confidence || 0)) * 100);
+        badge.textContent = pct >= 67 ? `${pct}% fields detected` : `${pct}% detected · Verify carefully`;
+        badge.className = pct >= 67 ? "conf-pill" : "conf-pill low";
+      } else {
+        title.textContent = "Entered Transaction Summary";
+        badge.textContent = "Manual entry";
+        badge.className = "conf-pill";
+      }
+
+      const cells = [
+        { label: "Amount", val: data.amount ? money(data.amount) : null },
+        { label: "Reference / UTR", val: data.reference_id || null, mono: true },
+        { label: "Transaction Date", val: data.txn_date ? fmt(parse(data.txn_date)) : null },
+        { label: "Rail / Type", val: typeLabel },
+        { label: "Bank / App", val: bankDisplay },
+        { label: "Detected Status", val: data.status_text || (isExtracted ? "Failed / Review" : "Ready to evaluate") }
+      ];
+
+      grid.innerHTML = cells.map(c => `
+        <div class="ex-card">
+          <label>${esc(c.label)}</label>
+          <strong class="${c.mono ? "mono" : ""} ${c.val ? "" : "empty-val"}">${c.val ? esc(c.val) : "Not found"}</strong>
+        </div>
+      `).join("");
+
+      if (isExtracted && data.notes) {
+        notes.classList.remove("hidden");
+        notes.innerHTML = `${ICONS.info}<span>${esc(data.notes)}</span>`;
+      } else {
+        notes.classList.add("hidden");
+      }
+    }
+
+    function populateCheck(data = null, isExtracted = false) {
+      lastExtracted = isExtracted ? data : null;
+      const fallbackType = document.querySelector('input[name="type"]:checked')?.value || "p2p";
+      const chosenType = data && VALID_TYPES.has(data.txn_type) ? data.txn_type : fallbackType;
+
+      $("checkType").value = chosenType;
+      $("checkAmount").value = data?.amount ?? $("amount").value;
+      $("checkRef").value = data?.reference_id ?? $("ref").value;
+
+      const combinedBank = [data?.bank, data?.app].filter(Boolean).join(" via ");
+      $("checkBank").value = combinedBank || $("bank").value;
+      $("checkDate").value = data?.txn_date ?? $("tdate").value;
+      $("checkToday").value = $("today").value;
+      $("checkName").value = $("name").value;
+      $("checkMobile").value = $("mobile").value;
+
+      setBanner("checkErrorBanner", null, "");
+      document.querySelectorAll("#panel1 .input").forEach(el => el.classList.remove("invalid"));
+
+      renderExtractedCards({
+        amount: Number($("checkAmount").value) || null,
+        reference_id: $("checkRef").value.trim() || null,
+        txn_date: $("checkDate").value || null,
+        txn_type: $("checkType").value,
+        bank: data?.bank || $("checkBank").value.trim(),
+        app: data?.app || null,
+        status_text: data?.status_text || null,
+        confidence: data?.confidence ?? 1,
+        notes: data?.notes || ""
+      }, isExtracted);
+
+      gotoStep(1);
+    }
+
+    // Extract API
+    $("extractBtn").onclick = async () => {
+      const file = $("shot").files[0];
+      const sms = $("smsText").value.trim();
+      if (!file && !sms) {
+        setBanner("extractBanner", "error", "Please upload a payment screenshot or paste an SMS message first.");
+        $("extractMsg").textContent = "Upload a screenshot or paste the SMS first.";
+        return;
+      }
+
+      const fd = new FormData();
+      if (file) fd.append("file", file);
+      if (sms) fd.append("sms", sms);
+
+      const btn = $("extractBtn");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Extracting payment details…</span>`;
+      setBanner("extractBanner", "info", "Reading your screenshot or SMS with the extraction engine…");
+      $("extractMsg").textContent = "Reading payment details…";
+
+      try {
+        const res = await fetch("/api/extract", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          const errMsg = data.detail || "Unable to read payment details.";
+          setBanner("extractBanner", "error", errMsg);
+          $("extractMsg").textContent = errMsg;
+          showToast("error", "Extraction incomplete", errMsg);
+          return;
+        }
+        $("extractMsg").textContent = "Details extracted. Review and correct them in the Check step.";
+        setBanner("extractBanner", "success", "Details extracted successfully. Verify them in Step 2.");
+        showToast("success", "Details extracted", "Review and confirm the extracted fields.");
+        populateCheck(data, true);
+      } catch {
+        const msg = "Could not reach the backend server. Ensure FastAPI is running.";
+        setBanner("extractBanner", "error", msg);
+        $("extractMsg").textContent = "Could not reach the server.";
+        showToast("error", "Server unreachable", msg);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    };
+
+    $("checkBtn").onclick = () => populateCheck(null, false);
+    $("backUpload").onclick = () => gotoStep(0);
+    $("backReview").onclick = () => gotoStep(1);
+
+    // Live sync summary cards when user edits fields in Step 2
+    ["checkType", "checkAmount", "checkRef", "checkBank", "checkDate"].forEach(id => {
+      $(id).addEventListener("input", () => {
+        renderExtractedCards({
+          amount: Number($("checkAmount").value) || null,
+          reference_id: $("checkRef").value.trim() || null,
+          txn_date: $("checkDate").value || null,
+          txn_type: $("checkType").value,
+          bank: $("checkBank").value.trim() || null,
+          status_text: lastExtracted?.status_text || null,
+          confidence: lastExtracted?.confidence ?? 1,
+          notes: lastExtracted?.notes || ""
+        }, Boolean(lastExtracted));
+      });
+    });
+
+    // Evaluate & Generate Complaint APIs
+    $("confirmCheck").onclick = async () => {
+      document.querySelectorAll("#panel1 .input").forEach(el => el.classList.remove("invalid"));
+      setBanner("checkErrorBanner", null, "");
+
+      const type = $("checkType").value;
+      const txnStr = $("checkDate").value;
+      const checkStr = $("checkToday").value;
+      const amount = Number($("checkAmount").value);
+      const ref = $("checkRef").value.trim();
+      const bank = $("checkBank").value.trim();
+      const name = $("checkName").value.trim();
+      const mobile = $("checkMobile").value.trim();
+
+      const errors = [];
+      if (!amount || amount <= 0) { errors.push("Enter a valid debited amount greater than ₹0."); $("checkAmount").classList.add("invalid"); }
+      if (ref.length < 6 || ref.length > 20) { errors.push("Reference / UTR ID must be between 6 and 20 characters."); $("checkRef").classList.add("invalid"); }
+      if (bank.length < 2) { errors.push("Enter your bank or payment app name."); $("checkBank").classList.add("invalid"); }
+      if (!txnStr || !checkStr) { errors.push("Select both the transaction date and check date."); $("checkDate").classList.add("invalid"); $("checkToday").classList.add("invalid"); }
+      else if (parse(checkStr) < parse(txnStr)) { errors.push("Check date cannot be before the payment date."); $("checkToday").classList.add("invalid"); }
+      if (name.length < 2) { errors.push("Enter your full name (at least 2 characters)."); $("checkName").classList.add("invalid"); }
+      if (!/^[0-9]{10}$/.test(mobile)) { errors.push("Mobile number must be exactly 10 digits."); $("checkMobile").classList.add("invalid"); }
+
+      if (errors.length) {
+        setBanner("checkErrorBanner", "error", errors[0]);
+        showToast("error", "Check required fields", errors[0]);
+        return;
+      }
+
+      // Sync back to Step 1 inputs
+      const radio = document.querySelector(`input[name="type"][value="${type}"]`);
+      if (radio) radio.checked = true;
+      $("amount").value = amount;
+      $("ref").value = ref;
+      $("bank").value = bank;
+      $("tdate").value = txnStr;
+      $("today").value = checkStr;
+      $("name").value = name;
+      $("mobile").value = mobile;
+
+      const btn = $("confirmCheck");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Calculating…</span>`;
+
+      try {
+        const res = await fetch("/api/evaluate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ txn_type: type, txn_date: txnStr, check_date: checkStr, amount })
+        });
+        const d = await res.json();
+        if (!res.ok) throw Error(d.detail || "Evaluation failed");
+
+        lastEval = d;
+        lastCase = { type, txn: parse(txnStr), check: parse(checkStr), txnStr, checkStr, amount, ref, bank, name, mobile };
+        submissionState = { openedChannel: null, sent: false, sentAt: null };
+        renderRefundTracking();
+
+        try {
+          const lr = await fetch("/api/complaint", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              txn_type: type,
+              txn_date: txnStr,
+              check_date: checkStr,
+              amount,
+              reference_id: ref,
+              bank,
+              name,
+              mobile
+            })
+          });
+          const ld = await lr.json();
+          if (!lr.ok) throw Error(ld.detail || "Complaint generation failed");
+          letterText = ld.letter || "";
+          $("paper").textContent = letterText || "No letter returned.";
+          $("docTitle").textContent = `Formal Complaint · UTR ${ref}`;
+          $("docMetaSub").textContent = `${money(amount)} · ${RULES[type].label} · ${d.is_overdue ? `${d.days_late} day(s) overdue` : "Within deadline"}`;
+          rbiLetterText = "";
+          rbiComplaintSummary = null;
+          rbiPortalOpened = false;
+          $("ombDocSection").classList.add("hidden");
+          renderRefundTracking();
+          syncOmbudsmanVisibility();
+          checkOmbudsmanEligibility();
+          setBanner("letterBanner", "success", "Formal grievance letter generated from your confirmed transaction details.");
+          showToast("success", "Refund evaluated & letter ready", d.is_overdue ? `Estimated compensation: ${money(d.compensation_rupees)}` : "Transaction is within the RBI reversal window.");
+          gotoStep(2);
+        } catch (le) {
+          renderRefundTracking();
+          syncOmbudsmanVisibility();
+          setBanner("checkErrorBanner", "error", "Refund calculated, but letter generation failed: " + le.message);
+          showToast("error", "Letter generation failed", le.message);
+        }
+      } catch (e) {
+        setBanner("checkErrorBanner", "error", "Unable to evaluate: " + e.message);
+        showToast("error", "Evaluation error", e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    };
+
+    function renderRefundTracking() {
+      const hasEval = Boolean(lastEval && lastCase);
+      const hasLetter = Boolean(letterText);
+      const dueDate = hasEval ? parse(lastEval.deadline) : null;
+      const dueStr = dueDate ? fmt(dueDate) : "—";
+      const ruleDays = hasEval ? RULES[lastCase.type].days : null;
+      const ruleLabel = hasEval ? RULES[lastCase.type].label : "";
+      const activeBank = currentStep >= 3 ? currentBank().name : (lastCase?.bank || "—");
+
+      // Header subtitle & overall pill
+      const pill = $("trackingStatusPill");
+      if (!hasEval) {
+        $("trackingSubtitle").textContent = "Complete Step 2 to calculate your refund deadline and activate tracking.";
+        pill.className = "tracking-status-pill";
+        pill.innerHTML = `${ICONS.clock}<span>Awaiting details</span>`;
+      } else if (submissionState.sent) {
+        $("trackingSubtitle").textContent = `Tracking ${money(lastCase.amount)} reversal for UTR ${lastCase.ref} · Self-reported as sent.`;
+        pill.className = "tracking-status-pill done-green";
+        pill.innerHTML = `${ICONS.check}<span>Marked sent by you</span>`;
+      } else {
+        $("trackingSubtitle").textContent = `Evaluated ${money(lastCase.amount)} (${ruleLabel}) · Ready for your submission.`;
+        pill.className = "tracking-status-pill active-blue";
+        pill.innerHTML = `${ICONS.fileCheck}<span>${submissionState.openedChannel ? "Draft opened — confirm sent" : hasLetter ? "Draft ready (not sent)" : "Evaluated"}</span>`;
+      }
+
+      // Top 2 Summary Cards: (1) Complaint Confirmation Card, (2) Expected Refund Date Card
+      let confirmBadgeClass = "";
+      let confirmBadgeText = "Not prepared yet";
+      if (hasEval && hasLetter) {
+        if (submissionState.sent) {
+          confirmBadgeClass = "green";
+          confirmBadgeText = "Submitted by you";
+        } else if (submissionState.openedChannel) {
+          confirmBadgeClass = "blue";
+          confirmBadgeText = `${submissionState.openedChannel} opened`;
+        } else {
+          confirmBadgeClass = "blue";
+          confirmBadgeText = "Draft ready (not yet sent)";
+        }
+      } else if (hasEval) {
+        confirmBadgeClass = "blue";
+        confirmBadgeText = "Deadline calculated";
+      }
+
+      let footerHtml = "";
+      if (!hasEval || !hasLetter) {
+        footerHtml = `<span class="rt-confirm-hint">Confirm your transaction details in Step 2 to generate a complaint draft and reference summary.</span>`;
+      } else if (!submissionState.sent) {
+        footerHtml = `
+          <span class="rt-confirm-hint">${submissionState.openedChannel
+            ? `You opened ${esc(submissionState.openedChannel)}. Confirm once you have sent the complaint.`
+            : "NEX PAY does not send emails automatically. Confirm here after you submit to your bank."}</span>
+          <button type="button" class="btn small" id="markSentBtn">${ICONS.check}<span>I've sent the complaint</span></button>
+        `;
+      } else {
+        footerHtml = `
+          <span class="rt-confirm-hint" style="color:var(--green);font-weight:600;">Marked sent on ${esc(submissionState.sentAt)} (self-reported).</span>
+          <button type="button" class="btn outline small" id="unmarkSentBtn">Undo</button>
+        `;
+      }
+
+      const deadlineBadgeClass = !hasEval ? "" : lastEval.is_overdue ? "warn" : "green";
+      const deadlineBadgeText = !hasEval
+        ? "Pending check"
+        : lastEval.is_overdue
+          ? `Overdue by ${lastEval.days_late} day(s)`
+          : "Within RBI deadline";
+
+      const deadlineMetaText = !hasEval
+        ? "RBI rules set T+1 day for UPI P2P / IMPS and T+5 days for UPI Merchant / ATM."
+        : lastEval.is_overdue
+          ? `${ruleLabel} (RBI T+${ruleDays} rule). ${lastEval.days_late} day(s) past deadline — estimated ${money(lastEval.compensation_rupees)} compensation at ₹100/day.`
+          : `${ruleLabel} (RBI T+${ruleDays} rule). Paid on ${fmt(lastCase.txn)}; auto-reversal expected by ${dueStr}.`;
+
+      $("trackingSummaryCards").innerHTML = `
+        <article class="rt-summary-card">
+          <div class="rt-card-top">
+            <div class="rt-card-title">
+              <span class="rt-icon-badge ${submissionState.sent ? "green" : hasEval ? "" : "muted"}">${ICONS.fileCheck}</span>
+              <span>Complaint Confirmation</span>
+            </div>
+            <span class="rt-badge ${confirmBadgeClass}">${esc(confirmBadgeText)}</span>
+          </div>
+          <div class="rt-kv-grid">
+            <div class="rt-kv">
+              <label>Reference ID</label>
+              <strong class="mono ${hasEval ? "" : "empty"}">${hasEval ? esc(lastCase.ref) : "—"}</strong>
+            </div>
+            <div class="rt-kv">
+              <label>Transaction Amount</label>
+              <strong class="tabular ${hasEval ? "" : "empty"}">${hasEval ? esc(money(lastCase.amount)) : "—"}</strong>
+            </div>
+            <div class="rt-kv">
+              <label>Bank / Channel</label>
+              <strong class="${hasEval ? "" : "empty"}">${hasEval ? esc(activeBank) : "—"}</strong>
+            </div>
+          </div>
+          <div class="rt-confirm-footer">${footerHtml}</div>
+        </article>
+
+        <article class="rt-summary-card">
+          <div class="rt-card-top">
+            <div class="rt-card-title">
+              <span class="rt-icon-badge ${hasEval ? "" : "muted"}">${ICONS.calendar}</span>
+              <span>Expected Refund Date</span>
+            </div>
+            <span class="rt-badge ${deadlineBadgeClass}">${esc(deadlineBadgeText)}</span>
+          </div>
+          <div>
+            <div class="rt-expected-date tabular ${hasEval ? "" : "empty"}">${esc(dueStr)}</div>
+          </div>
+          <div class="rt-deadline-meta">${esc(deadlineMetaText)}</div>
+        </article>
+      `;
+
+      // Bind dynamic confirmation buttons
+      const markBtn = $("markSentBtn");
+      if (markBtn) {
+        markBtn.onclick = () => {
+          const nowStr = new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+          submissionState.sent = true;
+          submissionState.sentAt = nowStr;
+          if (!$("bankComplaintSubmitted").checked) {
+            $("bankComplaintSubmitted").checked = true;
+          }
+          if (!$("bankComplaintDate").value) {
+            $("bankComplaintDate").value = iso(new Date());
+          }
+          renderRefundTracking();
+          if (typeof checkOmbudsmanEligibility === "function") checkOmbudsmanEligibility();
+          showToast("success", "Submission recorded", "Timeline updated to Under Review. Keep your bank reference number safe.");
+        };
+      }
+      const unmarkBtn = $("unmarkSentBtn");
+      if (unmarkBtn) {
+        unmarkBtn.onclick = () => {
+          submissionState.sent = false;
+          submissionState.sentAt = null;
+          $("bankComplaintSubmitted").checked = false;
+          renderRefundTracking();
+          if (typeof checkOmbudsmanEligibility === "function") checkOmbudsmanEligibility();
+          showToast("info", "Status reset", "Complaint reverted to draft ready state.");
+        };
+      }
+
+      // 4-Stage Horizontal (Desktop) / Vertical (Mobile) Stepper
+      let stages;
+      if (!hasEval) {
+        stages = [
+          { label: "Complaint Submitted", sub: "Awaiting transaction details", state: "upcoming", icon: ICONS.send },
+          { label: "Under Review", sub: "Starts after bank submission", state: "upcoming", icon: ICONS.clock },
+          { label: "Refund Processing", sub: "Bank reversal window", state: "upcoming", icon: ICONS.refresh },
+          { label: "Refund Received", sub: "Final credit confirmation", state: "upcoming", icon: ICONS.wallet }
+        ];
+      } else if (!submissionState.sent) {
+        stages = [
+          {
+            label: "Complaint Submitted",
+            sub: submissionState.openedChannel
+              ? `${submissionState.openedChannel} opened — confirm once sent`
+              : hasLetter ? "Draft ready — send via Gmail or portal" : "Preparing draft",
+            state: "current",
+            icon: ICONS.send
+          },
+          {
+            label: "Under Review",
+            sub: "Awaiting your submission to bank",
+            state: "upcoming",
+            icon: ICONS.clock
+          },
+          {
+            label: "Refund Processing",
+            sub: lastEval.is_overdue
+              ? `${lastEval.days_late} day(s) past RBI deadline`
+              : `Deadline: ${dueStr}`,
+            state: "upcoming",
+            icon: ICONS.refresh
+          },
+          {
+            label: "Refund Received",
+            sub: `Pending ${money(lastCase.amount)} reversal`,
+            state: "upcoming",
+            icon: ICONS.wallet
+          }
+        ];
+      } else {
+        stages = [
+          {
+            label: "Complaint Submitted",
+            sub: `Sent ${submissionState.sentAt}`,
+            state: "completed",
+            icon: ICONS.check
+          },
+          {
+            label: "Under Review",
+            sub: `Awaiting ${currentStep >= 3 ? currentBank().short : "bank"} response`,
+            state: "current",
+            icon: ICONS.clock
+          },
+          {
+            label: "Refund Processing",
+            sub: lastEval.is_overdue
+              ? `Overdue (${lastEval.days_late}d) · ₹${lastEval.compensation_rupees} claim`
+              : `Target deadline: ${dueStr}`,
+            state: "upcoming",
+            icon: ICONS.refresh
+          },
+          {
+            label: "Refund Received",
+            sub: `Pending ${money(lastCase.amount)} credit`,
+            state: "upcoming",
+            icon: ICONS.wallet
+          }
+        ];
+      }
+
+      $("refundStepper").innerHTML = stages.map(s => `
+        <li class="rt-step ${s.state}" aria-current="${s.state === "current" ? "step" : "false"}">
+          <div class="rt-circle">${s.state === "completed" ? ICONS.check : s.icon}</div>
+          <div class="rt-step-content">
+            <div class="rt-step-label">${esc(s.label)}</div>
+            <div class="rt-step-sub">${esc(s.sub)}</div>
+          </div>
+        </li>
+      `).join("");
+
+      // Bottom Informational Guidance Card
+      let infoTitle = "Applicable RBI Reversal Deadline & Guidance";
+      let infoBody = "Under RBI Circular DPSS.CO.PD No.629/02.01.014/2019-20, failed UPI P2P and IMPS transactions must be reversed within T+1 day, while failed UPI merchant and ATM transactions allow up to T+5 days. Delays beyond the deadline attract ₹100/day statutory compensation. NEX PAY prepares your complaint locally—no complaint is sent until you submit it to your bank.";
+
+      if (hasEval) {
+        if (lastEval.is_overdue) {
+          infoTitle = `RBI T+${ruleDays} Deadline Passed (${dueStr})`;
+          infoBody = `Your ${ruleLabel.toLowerCase()} is ${lastEval.days_late} day(s) past the ${dueStr} reversal deadline, making it eligible for an estimated ${money(lastEval.compensation_rupees)} delay compensation (₹100/day). Submit the generated letter to your bank's grievance officer and keep your complaint reference number; if unresolved after 30 days, you can escalate on cms.rbi.org.in.`;
+        } else {
+          infoTitle = `Within RBI T+${ruleDays} Reversal Window (Deadline: ${dueStr})`;
+          infoBody = `For ${ruleLabel.toLowerCase()}, banks are required to auto-reverse failed debits by ${dueStr}. If the amount is not credited by then, send the prepared complaint letter to your bank and claim ₹100/day for any further delay.`;
+        }
+      }
+
+      $("trackingInfoCard").innerHTML = `
+        <div class="rt-info-icon">${ICONS.info}</div>
+        <div>
+          <strong>${esc(infoTitle)}</strong>
+          <p>${esc(infoBody)}</p>
+        </div>
+      `;
+      if (typeof renderJourneyProgress === "function") renderJourneyProgress();
+    }
+
+    // Zero-dependency PDF generator (valid PDF 1.4 with WinAnsi encoding & clean header)
+    function toPdfSafe(str) {
+      return String(str || "")
+        .replace(/₹/g, "Rs. ")
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2013\u2014]/g, "-")
+        .replace(/[^\x20-\x7E\n]/g, " ");
+    }
+
+    function escapePdfText(s) {
+      return s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+    }
+
+    function wrapLines(text, maxChars = 84) {
+      const out = [];
+      for (const rawLine of toPdfSafe(text).split(/\r?\n/)) {
+        if (!rawLine.trim()) {
+          out.push("");
+          continue;
+        }
+        const words = rawLine.split(/\s+/);
+        let cur = "";
+        for (const w of words) {
+          if ((cur + " " + w).trim().length > maxChars) {
+            if (cur) out.push(cur);
+            cur = w;
+          } else {
+            cur = cur ? cur + " " + w : w;
+          }
+        }
+        if (cur) out.push(cur);
+      }
+      return out;
+    }
+
+    function buildComplaintPdfBlob(
+      letter,
+      headerTitle = "NEX PAY - FORMAL BANK GRIEVANCE LETTER",
+      headerSub = `Generated on ${fmt(new Date())} | RBI Circular DPSS.CO.PD No.629/02.01.014/2019-20`
+    ) {
+      const lines = wrapLines(letter, 82);
+
+      // Split into pages (~44 lines per page)
+      const pagesLines = [];
+      const perPage = 44;
+      for (let i = 0; i < lines.length; i += perPage) {
+        pagesLines.push(lines.slice(i, i + perPage));
+      }
+      if (!pagesLines.length) pagesLines.push(["No complaint text provided."]);
+
+      // Build PDF objects: 1=Catalog, 2=Pages, 3=Font Regular, 4=Font Bold, then Page + Content pairs
+      const objects = [];
+      const pageObjIds = [];
+
+      pagesLines.forEach((pageLines, idx) => {
+        const pageId = 5 + idx * 2;
+        const contentId = pageId + 1;
+        pageObjIds.push(pageId);
+
+        let stream = "BT\n";
+        // Header bar text on page 1
+        let y = 760;
+        if (idx === 0) {
+          stream += `/F2 13 Tf 54 ${y} Td (${escapePdfText(headerTitle)}) Tj\n`;
+          y -= 16;
+          stream += `0 -16 Td /F1 9 Tf (${escapePdfText(headerSub)}) Tj\n`;
+          y -= 26;
+          stream += `0 -26 Td /F1 10.5 Tf\n`;
+        } else {
+          stream += `/F1 10.5 Tf 54 ${y} Td\n`;
+        }
+
+        pageLines.forEach((ln, lineIdx) => {
+          if (lineIdx > 0) stream += "0 -15 Td\n";
+          stream += `(${escapePdfText(ln)}) Tj\n`;
+        });
+        stream += "ET";
+
+        // Draw subtle divider rule on page 1
+        const ruleCmd = idx === 0 ? "0.85 w 0.06 0.15 0.27 RG 54 734 m 558 734 l S 0 0 0 RG\n" : "";
+        const fullStream = ruleCmd + stream;
+
+        objects.push({
+          id: pageId,
+          body: `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`
+        });
+        objects.push({
+          id: contentId,
+          body: `<< /Length ${fullStream.length} >>\nstream\n${fullStream}\nendstream`
+        });
+      });
+
+      const allObjects = [
+        { id: 1, body: "<< /Type /Catalog /Pages 2 0 R >>" },
+        { id: 2, body: `<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageObjIds.length} >>` },
+        { id: 3, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>" },
+        { id: 4, body: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>" },
+        ...objects
+      ];
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      for (const obj of allObjects) {
+        offsets.push(pdf.length);
+        pdf += `${obj.id} 0 obj\n${obj.body}\nendobj\n`;
+      }
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${allObjects.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      }
+      pdf += `trailer\n<< /Size ${allObjects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+      return new Blob([pdf], { type: "application/pdf" });
+    }
+
+    function downloadComplaintPdf() {
+      if (!letterText.trim()) {
+        showToast("error", "No letter generated", "Confirm your transaction details first to generate a complaint letter.");
+        return;
+      }
+      const blob = buildComplaintPdfBlob(letterText);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeRef = (lastCase?.ref || "complaint").replace(/[^a-zA-Z0-9_-]/g, "");
+      a.href = url;
+      a.download = `NEX-PAY-Complaint-${safeRef}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("success", "PDF downloaded", `Saved NEX-PAY-Complaint-${safeRef}.pdf`);
+    }
+
+    $("downloadPdfBtn").onclick = downloadComplaintPdf;
+    $("sendDownloadPdf").onclick = downloadComplaintPdf;
+
+    function copyText(t, successTitle = "Copied to clipboard") {
+      if (!navigator.clipboard) {
+        showToast("error", "Clipboard unavailable", "Please select and copy the text manually.");
+        return;
+      }
+      navigator.clipboard.writeText(t)
+        .then(() => showToast("success", successTitle, "Ready to paste into your email or bank portal."))
+        .catch(() => showToast("error", "Copy failed", "Browser blocked clipboard access."));
+    }
+
+    $("copyLetter").onclick = () => {
+      if (!letterText.trim()) {
+        showToast("error", "Nothing to copy", "Generate your complaint letter first.");
+        return;
+      }
+      copyText(letterText, "Complaint letter copied");
+      $("copyMsg").textContent = "Letter copied to clipboard.";
+    };
+
+    $("printLetter").onclick = () => {
+      if (!letterText.trim()) {
+        showToast("error", "Nothing to print", "Generate your complaint letter first.");
+        return;
+      }
+      const w = window.open("", "_blank");
+      if (!w) {
+        showToast("error", "Pop-up blocked", "Allow pop-ups or use Download PDF instead.");
+        return;
+      }
+      w.document.write(`<!doctype html><html><head><title>NEX PAY Complaint Letter</title><style>body{font-family:Georgia,serif;margin:48px;color:#0f172a;line-height:1.7}header{border-bottom:2px solid #0f2744;padding-bottom:12px;margin-bottom:24px;font-family:system-ui,sans-serif}h1{font-size:16px;margin:0;color:#0f2744}small{color:#64748b}pre{white-space:pre-wrap;font:15px/1.75 Georgia,serif}</style></head><body><header><h1>NEX PAY — Formal Bank Grievance Letter</h1><small>RBI Circular DPSS.CO.PD No.629/02.01.014/2019-20 · Generated ${esc(fmt(new Date()))}</small></header><pre>${esc(letterText)}</pre></body></html>`);
+      w.document.close();
+      w.print();
+    };
+
+    $("toBank").onclick = () => gotoStep(3);
+    $("backLetter").onclick = () => gotoStep(2);
+    $("backBank").onclick = () => gotoStep(3);
+
+    // Banks Directory & Send Step
+    const BANKS = [
+      { id: 'sbi', name: 'State Bank of India', short: 'SBI', email: 'customercare@sbi.co.in', cc: 'nodalofficer@sbi.co.in', verified: true, helpline: '1800 1234 / 1800 2100', portal: 'https://crcf.sbi.co.in/ccf/' },
+      { id: 'hdfc', name: 'HDFC Bank', short: 'HDFC', email: 'support@hdfcbank.com', cc: 'grievance.redressal@hdfcbank.com', verified: true, helpline: '1800 202 6161 / 1800 1600', portal: 'https://www.hdfcbank.com/personal/need-help/contact-us' },
+      { id: 'icici', name: 'ICICI Bank', short: 'ICICI', email: 'customer.care@icicibank.com', cc: 'headservicequality@icicibank.com', verified: true, helpline: '1800 1080 / 1800 200 3344', portal: 'https://www.icicibank.com/complaints/complaints.page' },
+      { id: 'axis', name: 'Axis Bank', short: 'AXIS', email: 'email.services@axis.bank.in', cc: 'PNO@axis.bank.in', verified: true, helpline: '1800 419 0068', portal: 'https://application.axis.bank.in/webforms/axis-support/index.aspx' },
+      { id: 'pnb', name: 'Punjab National Bank', short: 'PNB', email: 'care@pnb.bank.in', cc: 'pno@pnb.bank.in', verified: true, helpline: '1800 1800 / 1800 2021', portal: 'https://pnb.bank.in/Lodge-Complaint.html' },
+      { id: 'bob', name: 'Bank of Baroda', short: 'BOB', email: '', cc: '', verified: false, helpline: '1800 5700 / 1800 5000', portal: 'https://bankofbaroda.bank.in/customer-support/grievance-redressal' },
+      { id: 'canara', name: 'Canara Bank', short: 'CANARA', email: 'hocss1@canarabank.com', cc: 'hccss1@canarabank.com', verified: true, helpline: '1800 1030', portal: 'https://crmcpgrs.canarabank.bank.in' },
+      { id: 'union', name: 'Union Bank of India', short: 'UNION', email: 'customercare@unionbankofindia.bank.in', cc: 'pno@unionbankofindia.bank.in', verified: true, helpline: '1800 2333 / 1800 222 244', portal: 'https://www.unionbankofindia.bank.in/en/common/online-grievance-redressal' },
+      { id: 'kotak', name: 'Kotak Mahindra Bank', short: 'KOTAK', email: '', cc: '', verified: false, helpline: '1800 4100', portal: 'https://www.kotak.bank.in/en/customer-service/grievance-redressal.html' },
+      { id: 'idfc', name: 'IDFC FIRST Bank', short: 'IDFC FIRST', email: 'banker@idfcfirstbank.com', cc: 'rno@idfcfirstbank.com', verified: true, helpline: '1800 10 888', portal: 'https://www.idfcfirst.bank.in/customer-care-sr/customer-service' },
+      { id: 'indian', name: 'Indian Bank', short: 'INDIAN', email: 'customercare@indianbank.co.in', cc: 'nodalofficer@indianbank.co.in', verified: false, helpline: '1800 425 00000', portal: 'https://apps.indianbank.in/cgrc/frm_cgrs_cust_welcome_new_UA1.aspx' },
+      { id: 'boi', name: 'Bank of India', short: 'BOI', email: 'headoffice@bankofindia.co.in', cc: 'nodalofficer@bankofindia.co.in', verified: false, helpline: '1800 103 1906', portal: 'https://grievances.bankofindia.bank.in:8443/OnlineGrievance.aspx' }
+    ];
+
+    const bankSelect = $("bankSelect");
+    BANKS.forEach(b => bankSelect.add(new Option(`${b.name} (${b.short})${b.verified ? " · Verified" : " · Check portal"}`, b.id)));
+
+    function currentBank() {
+      return BANKS.find(b => b.id === bankSelect.value) || BANKS[0];
+    }
+
+    function subjectFor(b) {
+      return `Bank Complaint - ${b.name}`;
+    }
+
+    function gmailUrl(b) {
+      let u = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(b.email) + "&su=" + encodeURIComponent(subjectFor(b)) + "&body=" + encodeURIComponent(letterText);
+      if (b.cc) u += "&cc=" + encodeURIComponent(b.cc);
+      return u;
+    }
+
+    function renderBank() {
+      const b = currentBank();
+      const dial = b.helpline.split("/")[0].replace(/\D/g, "");
+      $("bankInfo").innerHTML = `
+        <div class="bank-grid-meta">
+          <div class="bank-kv">
+            <label>Official grievance email</label>
+            <span>${esc(b.email || "Not listed")}</span>
+          </div>
+          <div class="bank-kv">
+            <label>Escalation / Nodal CC</label>
+            <span>${esc(b.cc || "—")}</span>
+          </div>
+          <div class="bank-kv">
+            <label>Toll-free helpline</label>
+            <span class="tabular">${esc(b.helpline)}</span>
+          </div>
+          <div class="bank-kv">
+            <label>Contact verification</label>
+            <span class="status-chip ${b.verified ? "verified" : "unverified"}">${b.verified ? ICONS.check + " Verified contact" : ICONS.alert + " Verify on bank portal"}</span>
+          </div>
+        </div>
+      `;
+
+      $("callBtn").href = "tel:" + dial;
+      $("portalBtn").href = b.portal;
+      $("portalBtn").lastElementChild.textContent = `${b.short} portal`;
+      $("gmailBtn").disabled = !b.email;
+      $("copyEmailBtn").disabled = !b.email;
+
+      if (!b.email) {
+        setBanner("bankBanner", "warn", `No grievance email is listed for ${b.name}. Please use their toll-free helpline or official web portal.`);
+        $("bankMsg").textContent = "No email listed for this bank. Use call or website.";
+      } else {
+        setBanner("bankBanner", null, "");
+        $("bankMsg").textContent = "";
+      }
+      if (currentStep >= 3 && lastCase) renderRefundTracking();
+    }
+
+    bankSelect.addEventListener("change", renderBank);
+    renderBank();
+
+    $("portalBtn").addEventListener("click", () => {
+      if (lastCase && !submissionState.sent) {
+        submissionState.openedChannel = `${currentBank().short} portal`;
+        renderRefundTracking();
+      }
+    });
+
+    $("toSend").onclick = () => {
+      const b = currentBank();
+      $("sendSummary").innerHTML = `
+        <div class="bank-grid-meta">
+          <div class="bank-kv"><label>Bank</label><span>${esc(b.name)}</span></div>
+          <div class="bank-kv"><label>To</label><span>${esc(b.email || "No email listed (use portal)")}</span></div>
+          <div class="bank-kv"><label>CC</label><span>${esc(b.cc || "—")}</span></div>
+          <div class="bank-kv"><label>Subject</label><span>${esc(subjectFor(b))}</span></div>
+        </div>
+        <div class="send-letter-preview">${esc(letterText || "No complaint letter generated yet.")}</div>
+      `;
+      $("sendGmail").disabled = !b.email;
+      gotoStep(4);
+    };
+
+    $("gmailBtn").onclick = () => {
+      const b = currentBank();
+      if (b.email) {
+        window.open(gmailUrl(b), "_blank");
+        if (lastCase && !submissionState.sent) {
+          submissionState.openedChannel = "Gmail draft";
+          renderRefundTracking();
+        }
+        showToast("info", "Gmail draft opened", "Review the draft, attach your screenshot, and confirm once sent.");
+      }
+    };
+
+    $("sendGmail").onclick = () => {
+      const b = currentBank();
+      if (b.email) {
+        window.open(gmailUrl(b), "_blank");
+        if (lastCase && !submissionState.sent) {
+          submissionState.openedChannel = "Gmail draft";
+          renderRefundTracking();
+        }
+        showToast("info", "Gmail draft opened", "Review the draft, attach your screenshot, and confirm once sent.");
+      }
+    };
+
+    $("copyEmailBtn").onclick = () => {
+      const b = currentBank();
+      copyText(`To: ${b.email}${b.cc ? `\nCC: ${b.cc}` : ""}\nSubject: ${subjectFor(b)}\n\n${letterText}`, "Email details copied");
+    };
+
+    $("copySubjectBtn").onclick = () => {
+      copyText(subjectFor(currentBank()), "Subject copied");
+    };
+
+    // ---------- RBI Ombudsman Escalation ----------
+    let rbiLetterText = "";
+    let rbiComplaintSummary = null;
+    let ombudsmanEligibility = null;
+    let rbiPortalOpened = false;
+
+    const BANK_STATUS_BADGES = {
+      waiting: { label: "Waiting for bank response", cls: "blue" },
+      responded: { label: "Bank responded", cls: "blue" },
+      unsatisfactory: { label: "Response unsatisfactory", cls: "warn" },
+      resolved: { label: "Issue resolved", cls: "green" },
+      no_response: { label: "No response received", cls: "warn" }
+    };
+
+    const RBI_TRACK_STATUS_LABELS = {
+      not_submitted: { label: "Not submitted yet", cls: "" },
+      prepared: { label: "Prepared — ready for RBI portal", cls: "blue" },
+      submitted: { label: "Submitted on RBI CMS Portal", cls: "green" },
+      under_review: { label: "Under RBI Ombudsman Review", cls: "blue" },
+      awaiting_bank: { label: "Bank Response Requested by RBI", cls: "blue" },
+      resolved: { label: "Resolved / Closed", cls: "green" }
+    };
+
+    function syncOmbudsmanVisibility() {
+      const hasBankComplaint = Boolean(lastEval && lastCase && letterText);
+      $("rbiOmbudsmanCard").classList.toggle("hidden", !hasBankComplaint);
+      if (hasBankComplaint) {
+        renderOmbudsmanSection();
+      }
+    }
+
+    function renderOmbudsmanStepper() {
+      const submitted = $("bankComplaintSubmitted").checked;
+      const bankStatus = $("bankComplaintStatus").value;
+      const isWaiting = submitted && !ombudsmanEligibility?.eligible && bankStatus !== "resolved";
+      const isEligible = Boolean(ombudsmanEligibility?.eligible);
+      const hasRbiDoc = Boolean(rbiLetterText.trim());
+      const rbiStatusVal = $("rbiStatus").value;
+      const isRbiSubmitted = ["submitted", "under_review", "awaiting_bank", "resolved"].includes(rbiStatusVal) || Boolean($("rbiComplaintNumber").value.trim() && $("rbiSubmittedDate").value);
+
+      const bankDateStr = $("bankComplaintDate").value ? fmt(parse($("bankComplaintDate").value)) : null;
+      const daysLeft = ombudsmanEligibility?.days_remaining;
+
+      const stages = [
+        {
+          label: "Bank complaint",
+          sub: submitted ? (bankDateStr ? `Submitted ${bankDateStr}` : "Recorded as submitted") : "Submit complaint to bank first",
+          state: submitted ? "completed" : "current",
+          icon: ICONS.send
+        },
+        {
+          label: "Waiting for bank response",
+          sub: bankStatus === "resolved"
+            ? "Resolved by bank"
+            : bankStatus === "unsatisfactory"
+              ? "Unsatisfactory reply received"
+              : isEligible
+                ? "30-day window completed"
+                : isWaiting && typeof daysLeft === "number"
+                  ? `${daysLeft} day(s) remaining`
+                  : "Up to 30 days for bank reply",
+          state: !submitted ? "upcoming" : (isEligible || bankStatus === "resolved") ? "completed" : "current",
+          icon: ICONS.clock
+        },
+        {
+          label: "Eligible for RBI escalation",
+          sub: bankStatus === "resolved"
+            ? "Escalation not needed"
+            : isEligible
+              ? "Eligible to prepare complaint"
+              : "Awaiting waiting period / reply",
+          state: isEligible ? (hasRbiDoc ? "completed" : "current") : "upcoming",
+          icon: ICONS.check
+        },
+        {
+          label: "RBI complaint preparation",
+          sub: hasRbiDoc ? "Formal PDF & draft ready" : "Click Generate when eligible",
+          state: hasRbiDoc ? (isRbiSubmitted || rbiPortalOpened ? "completed" : "current") : "upcoming",
+          icon: ICONS.fileCheck
+        },
+        {
+          label: "Official RBI portal submission",
+          sub: isRbiSubmitted
+            ? ($("rbiComplaintNumber").value.trim() ? `Ref: ${$("rbiComplaintNumber").value.trim()}` : "Submitted on cms.rbi.org.in")
+            : rbiPortalOpened
+              ? "Portal opened — enter RBI ref below"
+              : "Submit on cms.rbi.org.in",
+          state: isRbiSubmitted ? "completed" : (hasRbiDoc && rbiPortalOpened) ? "current" : "upcoming",
+          icon: ICONS.wallet
+        }
+      ];
+
+      $("ombudsmanStepper").innerHTML = stages.map(s => `
+        <li class="rt-step ${s.state}" aria-current="${s.state === "current" ? "step" : "false"}">
+          <div class="rt-circle">${s.state === "completed" ? ICONS.check : s.icon}</div>
+          <div class="rt-step-content">
+            <div class="rt-step-label">${esc(s.label)}</div>
+            <div class="rt-step-sub">${esc(s.sub)}</div>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function renderRbiTrackingSummary() {
+      const statusKey = $("rbiStatus").value;
+      const meta = RBI_TRACK_STATUS_LABELS[statusKey] || RBI_TRACK_STATUS_LABELS.not_submitted;
+      const rbiNo = $("rbiComplaintNumber").value.trim();
+      const rbiDate = $("rbiSubmittedDate").value;
+
+      $("rbiTrackBadge").className = `rt-badge ${meta.cls}`.trim();
+      $("rbiTrackBadge").innerHTML = `${meta.cls === "green" ? ICONS.check : meta.cls === "blue" ? ICONS.fileCheck : ICONS.clock}<span>${esc(meta.label)}</span>`;
+      $("rbiTrackIcon").className = `rt-icon-badge ${meta.cls === "green" ? "green" : ""}`;
+
+      if (rbiNo || rbiDate) {
+        const parts = [];
+        if (rbiNo) parts.push(`RBI Complaint No: ${rbiNo}`);
+        if (rbiDate) parts.push(`Submitted: ${fmt(parse(rbiDate))}`);
+        parts.push(`Status: ${meta.label}`);
+        $("rbiTrackSummary").textContent = parts.join(" · ");
+      } else {
+        $("rbiTrackSummary").textContent = "Update your RBI submission date, complaint number, and status manually after filing on cms.rbi.org.in.";
+      }
+      renderOmbudsmanStepper();
+    }
+
+    function renderJourneyProgress() {
+      const hasEval = Boolean(lastEval && lastCase);
+      const hasLetter = Boolean(letterText);
+      const bankSubmitted = Boolean(submissionState.sent || $("bankComplaintSubmitted")?.checked);
+      const bankStatus = $("bankComplaintStatus")?.value || "waiting";
+      const isBankResolved = bankStatus === "resolved";
+      const isRbiEligible = Boolean(ombudsmanEligibility?.eligible);
+      const hasRbiDoc = Boolean(rbiLetterText.trim());
+      const rbiStatusVal = $("rbiStatus")?.value || "not_submitted";
+      const isRbiSubmitted = ["submitted", "under_review", "awaiting_bank", "resolved"].includes(rbiStatusVal);
+
+      const overallBadge = $("journeyOverallBadge");
+      if (isRbiSubmitted) {
+        overallBadge.className = "rt-badge green";
+        overallBadge.textContent = "Step 3: RBI Escalation Tracked";
+      } else if (isBankResolved) {
+        overallBadge.className = "rt-badge green";
+        overallBadge.textContent = "Completed: Resolved by Bank";
+      } else if (hasRbiDoc || isRbiEligible) {
+        overallBadge.className = "rt-badge blue";
+        overallBadge.textContent = "Step 3: RBI Escalation";
+      } else if (hasEval && hasLetter) {
+        overallBadge.className = "rt-badge blue";
+        overallBadge.textContent = bankSubmitted ? "Step 2: Bank Complaint Submitted" : "Step 2: Bank Complaint";
+      } else {
+        overallBadge.className = "rt-badge";
+        overallBadge.textContent = "Step 1: Payment Failure";
+      }
+
+      const nodes = [
+        {
+          title: "Payment Failure",
+          sub: hasEval ? `${money(lastCase.amount)} · ${RULES[lastCase.type].label}` : "Upload proof or enter details",
+          state: hasEval ? "completed" : "current",
+          icon: ICONS.alert
+        },
+        {
+          title: "Bank Complaint",
+          sub: !hasEval
+            ? "Awaiting payment evaluation"
+            : isBankResolved
+              ? "Resolved by bank"
+              : bankSubmitted
+                ? (BANK_STATUS_BADGES[bankStatus]?.label || "Submitted to bank")
+                : hasLetter
+                  ? "Draft ready to send"
+                  : "Generating bank complaint",
+          state: !hasEval ? "upcoming" : (bankSubmitted && (isRbiEligible || isBankResolved || isRbiSubmitted || hasRbiDoc)) ? "completed" : "current",
+          icon: ICONS.fileCheck
+        },
+        {
+          title: "RBI Escalation",
+          sub: isBankResolved
+            ? "Not required (resolved)"
+            : isRbiSubmitted
+              ? (RBI_TRACK_STATUS_LABELS[rbiStatusVal]?.label || "Submitted on RBI CMS")
+              : hasRbiDoc
+                ? "RBI complaint PDF ready"
+                : isRbiEligible
+                  ? "Eligible to prepare complaint"
+                  : bankSubmitted
+                    ? "Subject to 30-day / reply check"
+                    : "Available after bank complaint",
+          state: isRbiSubmitted
+            ? "completed"
+            : (isRbiEligible || hasRbiDoc)
+              ? "current"
+              : "upcoming",
+          icon: ICONS.send
+        }
+      ];
+
+      $("journeySteps").innerHTML = nodes.map(n => `
+        <li class="journey-node ${n.state}" aria-current="${n.state === "current" ? "step" : "false"}">
+          <span class="journey-icon">${n.state === "completed" ? ICONS.check : n.icon}</span>
+          <div class="journey-meta">
+            <strong>${esc(n.title)}</strong>
+            <small>${esc(n.sub)}</small>
+          </div>
+        </li>
+      `).join("");
+    }
+
+    function renderOmbudsmanSection() {
+      const submitted = $("bankComplaintSubmitted").checked;
+      const bankStatus = $("bankComplaintStatus").value;
+      const statusMeta = BANK_STATUS_BADGES[bankStatus] || BANK_STATUS_BADGES.waiting;
+
+      $("bankStatusBadge").className = `rt-badge ${submitted ? statusMeta.cls : ""}`.trim();
+      $("bankStatusBadge").innerHTML = submitted
+        ? `${bankStatus === "resolved" ? ICONS.check : bankStatus === "unsatisfactory" || bankStatus === "no_response" ? ICONS.alert : ICONS.clock}<span>${esc(statusMeta.label)}</span>`
+        : `${ICONS.clock}<span>Not yet submitted</span>`;
+
+      const showResponseInput = bankStatus === "responded" || bankStatus === "unsatisfactory";
+      $("bankResponseWrap").classList.toggle("hidden", !showResponseInput);
+
+      const pill = $("ombudsmanStatusPill");
+      if (bankStatus === "resolved") {
+        pill.className = "tracking-status-pill done-green";
+        pill.innerHTML = `${ICONS.check}<span>Resolved by bank</span>`;
+      } else if ($("rbiStatus").value === "submitted" || $("rbiStatus").value === "under_review" || $("rbiStatus").value === "awaiting_bank") {
+        pill.className = "tracking-status-pill active-blue";
+        pill.innerHTML = `${ICONS.fileCheck}<span>${esc(RBI_TRACK_STATUS_LABELS[$("rbiStatus").value].label)}</span>`;
+      } else if ($("rbiStatus").value === "resolved") {
+        pill.className = "tracking-status-pill done-green";
+        pill.innerHTML = `${ICONS.check}<span>RBI case resolved</span>`;
+      } else if (ombudsmanEligibility?.eligible) {
+        pill.className = "tracking-status-pill done-green";
+        pill.innerHTML = `${ICONS.check}<span>Eligible for RBI escalation</span>`;
+      } else {
+        pill.className = "tracking-status-pill";
+        pill.innerHTML = `${ICONS.clock}<span>${submitted ? "Monitoring bank response" : "Awaiting bank submission"}</span>`;
+      }
+
+      const box = $("ombEligibilityBox");
+      const badge = $("ombEligibilityBadge");
+      const btn = $("generateRbiBtn");
+      const eligIcon = $("ombEligIcon");
+      const metricsRow = $("ombMetricsRow");
+
+      if (!ombudsmanEligibility) {
+        box.className = "omb-eligibility-box info";
+        badge.className = "rt-badge";
+        badge.textContent = "Pending";
+        eligIcon.innerHTML = ICONS.info;
+        metricsRow.classList.add("hidden");
+        $("ombCountdown").classList.add("hidden");
+        btn.classList.add("hidden");
+      } else {
+        const hasMetrics = Boolean(ombudsmanEligibility.eligible_from);
+        if (hasMetrics) {
+          metricsRow.classList.remove("hidden");
+          metricsRow.innerHTML = `
+            <div class="omb-metric">
+              <label>Days Elapsed</label>
+              <strong class="tabular">${esc(ombudsmanEligibility.days_elapsed)} day(s)</strong>
+            </div>
+            <div class="omb-metric">
+              <label>Remaining Wait</label>
+              <strong class="tabular">${esc(ombudsmanEligibility.days_remaining)} day(s)</strong>
+            </div>
+            <div class="omb-metric">
+              <label>30-Day Eligibility Date</label>
+              <strong class="tabular">${esc(fmt(parse(ombudsmanEligibility.eligible_from)))}</strong>
+            </div>
+          `;
+        } else {
+          metricsRow.classList.add("hidden");
+        }
+
+        if (ombudsmanEligibility.eligible) {
+          box.className = "omb-eligibility-box eligible";
+          badge.className = "rt-badge green";
+          badge.innerHTML = `${ICONS.check}<span>Eligible to escalate</span>`;
+          eligIcon.innerHTML = ICONS.check;
+          $("ombEligibilityTitle").textContent = ombudsmanEligibility.headline;
+          $("ombEligibilityDesc").textContent = ombudsmanEligibility.message;
+          $("ombCountdown").classList.add("hidden");
+          $("ombSchemeNote").textContent = ombudsmanEligibility.scheme_note;
+          btn.classList.remove("hidden");
+        } else if (ombudsmanEligibility.reason_code === "waiting_period_active") {
+          box.className = "omb-eligibility-box wait";
+          badge.className = "rt-badge warn";
+          badge.innerHTML = `${ICONS.clock}<span>${ombudsmanEligibility.days_remaining}d wait left</span>`;
+          eligIcon.innerHTML = ICONS.clock;
+          $("ombEligibilityTitle").textContent = ombudsmanEligibility.headline;
+          $("ombEligibilityDesc").textContent = ombudsmanEligibility.message;
+          $("ombCountdown").classList.remove("hidden");
+          $("ombCountdown").innerHTML = `${ICONS.clock}<span>${ombudsmanEligibility.days_remaining} day(s) remaining of 30-day period · Eligible from ${esc(fmt(parse(ombudsmanEligibility.eligible_from)))}</span>`;
+          $("ombSchemeNote").textContent = ombudsmanEligibility.scheme_note;
+          btn.classList.add("hidden");
+        } else {
+          const isResolved = ombudsmanEligibility.reason_code === "resolved";
+          box.className = isResolved ? "omb-eligibility-box eligible" : "omb-eligibility-box info";
+          badge.className = isResolved ? "rt-badge green" : "rt-badge blue";
+          badge.innerHTML = isResolved ? `${ICONS.check}<span>Resolved</span>` : `${ICONS.info}<span>Action needed</span>`;
+          eligIcon.innerHTML = isResolved ? ICONS.check : ICONS.info;
+          $("ombEligibilityTitle").textContent = ombudsmanEligibility.headline;
+          $("ombEligibilityDesc").textContent = ombudsmanEligibility.message;
+          $("ombCountdown").classList.add("hidden");
+          $("ombSchemeNote").textContent = ombudsmanEligibility.scheme_note;
+          btn.classList.add("hidden");
+        }
+      }
+
+      renderRbiTrackingSummary();
+      renderJourneyProgress();
+    }
+
+    async function checkOmbudsmanEligibility() {
+      if (!lastEval || !lastCase) return;
+      setBanner("ombErrorBanner", null, "");
+      const submitted = $("bankComplaintSubmitted").checked;
+      const bankDate = $("bankComplaintDate").value || null;
+      const bankStatus = $("bankComplaintStatus").value;
+
+      if (bankDate && bankDate < lastCase.txnStr) {
+        ombudsmanEligibility = null;
+        setBanner("ombErrorBanner", "error", "Bank complaint submission date cannot be before the payment date.");
+        renderOmbudsmanSection();
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/ombudsman/eligibility", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            complaint_submitted: submitted,
+            bank_complaint_date: bankDate,
+            bank_status: bankStatus,
+            evaluation_date: iso(new Date())
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          ombudsmanEligibility = null;
+          setBanner("ombErrorBanner", "error", data.detail || "Unable to evaluate eligibility.");
+        } else {
+          ombudsmanEligibility = data;
+        }
+      } catch {
+        setBanner("ombErrorBanner", "error", "Could not reach backend to evaluate RBI Ombudsman eligibility.");
+      }
+      renderOmbudsmanSection();
+    }
+
+    ["bankComplaintSubmitted", "bankComplaintDate", "bankComplaintStatus"].forEach(id => {
+      $(id).addEventListener("change", () => {
+        if (id === "bankComplaintDate" && $("bankComplaintDate").value && !$("bankComplaintSubmitted").checked) {
+          $("bankComplaintSubmitted").checked = true;
+        }
+        checkOmbudsmanEligibility();
+      });
+    });
+
+    $("generateRbiBtn").onclick = async () => {
+      if (!lastCase || !lastEval) return;
+      setBanner("ombErrorBanner", null, "");
+      $("bankComplaintRef").classList.remove("invalid");
+      $("bankComplaintDate").classList.remove("invalid");
+
+      const bankDate = $("bankComplaintDate").value;
+      const bankRef = $("bankComplaintRef").value.trim();
+      const bankStatus = $("bankComplaintStatus").value;
+      const bankResponse = $("bankResponseText").value.trim();
+      const customerEmail = $("customerEmail").value.trim();
+      const activeBankName = currentStep >= 3 ? currentBank().name : lastCase.bank;
+
+      if (!bankDate) {
+        $("bankComplaintDate").classList.add("invalid");
+        setBanner("ombErrorBanner", "error", "Enter your bank complaint submission date.");
+        return;
+      }
+      const effectiveBankRef = bankRef || "Not provided by bank";
+
+      const btn = $("generateRbiBtn");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Preparing RBI complaint…</span>`;
+
+      try {
+        const res = await fetch("/api/ombudsman/complaint", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            txn_type: lastCase.type,
+            txn_date: lastCase.txnStr,
+            check_date: lastCase.checkStr,
+            amount: lastCase.amount,
+            reference_id: lastCase.ref,
+            bank: activeBankName,
+            name: lastCase.name,
+            mobile: lastCase.mobile,
+            bank_complaint_date: bankDate,
+            bank_complaint_ref: effectiveBankRef,
+            bank_status: bankStatus,
+            bank_response: bankResponse || null,
+            customer_email: customerEmail || null,
+            escalation_date: iso(new Date())
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw Error(data.detail || "Failed to generate RBI Ombudsman complaint.");
+        }
+
+        rbiLetterText = data.letter || "";
+        rbiComplaintSummary = data;
+        $("rbiPaper").textContent = rbiLetterText;
+        $("rbiDocTitle").textContent = `RBI Ombudsman Complaint · UTR ${lastCase.ref}`;
+        $("rbiDocMetaSub").textContent = `${activeBankName} · Bank Ref: ${bankRef || "Not provided"} · Prepared ${fmt(new Date())}`;
+        $("rbiClaimPills").innerHTML = `
+          <div class="omb-claim-pill">
+            <label>Principal Refund</label>
+            <strong class="tabular">${esc(money(data.principal_rupees))}</strong>
+          </div>
+          <div class="omb-claim-pill">
+            <label>Delay Compensation (${esc(data.days_late)}d)</label>
+            <strong class="tabular">${esc(money(data.compensation_rupees))}</strong>
+          </div>
+          <div class="omb-claim-pill total">
+            <label>Total Claim Requested</label>
+            <strong class="tabular">${esc(money(data.total_claim_rupees))}</strong>
+          </div>
+        `;
+        $("ombDocSection").classList.remove("hidden");
+
+        if ($("rbiStatus").value === "not_submitted") {
+          $("rbiStatus").value = "prepared";
+        }
+        renderOmbudsmanSection();
+        $("ombDocSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showToast("success", "RBI complaint prepared", "Download the PDF and submit it on the official RBI CMS portal.");
+      } catch (e) {
+        setBanner("ombErrorBanner", "error", e.message);
+        showToast("error", "Could not generate RBI complaint", e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    };
+
+    $("downloadRbiPdfBtn").onclick = () => {
+      if (!rbiLetterText.trim()) {
+        showToast("error", "No RBI complaint ready", "Generate your RBI Ombudsman complaint first.");
+        return;
+      }
+      const blob = buildComplaintPdfBlob(
+        rbiLetterText,
+        "NEX PAY - RBI OMBUDSMAN ESCALATION COMPLAINT",
+        `Generated on ${fmt(new Date())} | Reserve Bank - Integrated Ombudsman Scheme, 2021`
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeRef = (lastCase?.ref || "ombudsman").replace(/[^a-zA-Z0-9_-]/g, "");
+      a.href = url;
+      a.download = `NEX-PAY-RBI-Ombudsman-${safeRef}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("success", "RBI Complaint PDF downloaded", `Saved NEX-PAY-RBI-Ombudsman-${safeRef}.pdf`);
+    };
+
+    $("copyRbiLetterBtn").onclick = () => {
+      if (!rbiLetterText.trim()) return;
+      copyText(rbiLetterText, "RBI complaint copied");
+    };
+
+    $("printRbiLetterBtn").onclick = () => {
+      if (!rbiLetterText.trim()) return;
+      const w = window.open("", "_blank");
+      if (!w) {
+        showToast("error", "Pop-up blocked", "Allow pop-ups or use Download RBI Complaint instead.");
+        return;
+      }
+      w.document.write(`<!doctype html><html><head><title>NEX PAY — RBI Ombudsman Complaint</title><style>body{font-family:Georgia,serif;margin:48px;color:#0f172a;line-height:1.7}header{border-bottom:2px solid #0f2744;padding-bottom:12px;margin-bottom:24px;font-family:system-ui,sans-serif}h1{font-size:16px;margin:0;color:#0f2744}small{color:#64748b}pre{white-space:pre-wrap;font:15px/1.75 Georgia,serif}</style></head><body><header><h1>NEX PAY — RBI Ombudsman Escalation Complaint</h1><small>Reserve Bank - Integrated Ombudsman Scheme, 2021 · Generated ${esc(fmt(new Date()))}</small></header><pre>${esc(rbiLetterText)}</pre></body></html>`);
+      w.document.close();
+      w.print();
+    };
+
+    $("openRbiPortalBtn").addEventListener("click", () => {
+      rbiPortalOpened = true;
+      renderOmbudsmanSection();
+      showToast("info", "RBI CMS Portal opened", "Submit your complaint on cms.rbi.org.in and update your RBI complaint number below.");
+    });
+
+    $("updateRbiTrackingBtn").onclick = () => {
+      const rbiDate = $("rbiSubmittedDate").value;
+      const rbiNo = $("rbiComplaintNumber").value.trim();
+      const statusVal = $("rbiStatus").value;
+      if ((rbiDate || rbiNo) && (statusVal === "not_submitted" || statusVal === "prepared")) {
+        $("rbiStatus").value = "submitted";
+      }
+      renderOmbudsmanSection();
+      showToast("success", "RBI tracking updated", `Status set to "${RBI_TRACK_STATUS_LABELS[$("rbiStatus").value].label}".`);
+    };
+
+    $("rbiStatus").addEventListener("change", renderOmbudsmanSection);
+
+    $("jumpToOmbudsmanBtn").onclick = () => {
+      syncOmbudsmanVisibility();
+      $("rbiOmbudsmanCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    // Initial Refund Tracking state
+    renderRefundTracking();
+
+    if (window.location.pathname.startsWith("/refund") || window.location.hash === "#app") {
+      showScreen("app");
+    }
+  </script>
+</body>
+
+</html>
