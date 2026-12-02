@@ -9,13 +9,13 @@ let passed = 0;
 let total = 0;
 
 function check(cond, msg) {
-  total++;
-  if (cond) {
-    console.log(`  ✓ ${msg}`);
-    passed++;
-  } else {
-    console.error(`  ✗ ${msg}`);
-  }
+    total++;
+    if (cond) {
+        console.log(`  ✓ ${msg}`);
+        passed++;
+    } else {
+        console.error(`  ✗ ${msg}`);
+    }
 }
 
 console.log('\n--- VERIFYING GMAIL COMPOSE URL GENERATION ---');
@@ -80,7 +80,7 @@ check(iciciUrl.includes('cc=headservicequality%40icicibank.com'), 'ICICI CC emai
 console.log(`\nResults: ${passed}/${total} checks passed.\n`);
 
 if (passed === total) {
-  process.exit(0);
+    process.exit(0);
 } else {
-  process.exit(1);
+    process.exit(1);
 }
